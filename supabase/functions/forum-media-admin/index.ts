@@ -27,9 +27,8 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}))
     if (body?.action !== 'delete_all') return json({ error: 'Ação não permitida.' }, 400)
     let removed = 0
-    let offset = 0
     while (true) {
-      const page = await service.from('forum_message_attachments').select('id,storage_path').order('id', { ascending: true }).range(offset, offset + 199)
+      const page = await service.from('forum_message_attachments').select('id,storage_path').order('id', { ascending: true }).range(0, 199)
       if (page.error) throw page.error
       const rows = page.data || []
       if (!rows.length) break
@@ -43,7 +42,6 @@ Deno.serve(async (req) => {
       if (deleted.error) throw deleted.error
       removed += rows.length
       if (rows.length < 200) break
-      offset += rows.length
     }
     return json({ ok: true, removed })
   } catch (error) {
