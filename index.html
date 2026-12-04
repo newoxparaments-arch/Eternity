@@ -320,7 +320,87 @@
 @media(max-width:1100px){#membros .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
 @media(max-width:640px){#membros .grid{grid-template-columns:1fr;gap:18px}#membros .card{min-height:0}#membros .mono-panel{height:235px}#membros .body h3{font-size:23px}#membros .desc{max-height:160px;opacity:1;margin-top:4px}#membros .member-stamp{top:84px}}
 @media(prefers-reduced-motion:reduce){#membros .card{animation:none!important}}
-</style><style>.evidence-item{display:grid;gap:4px;padding:10px;border:1px solid #3a171c;border-radius:8px;background:#0b0b0b}.evidence-item b{color:#fca5a5;font-size:12px;word-break:break-word}.evidence-item small{color:#999}.evidence-item textarea{min-height:42px;resize:vertical}.captcha-field{max-width:260px}</style></head>
+</style><style>.evidence-item{display:grid;gap:4px;padding:10px;border:1px solid #3a171c;border-radius:8px;background:#0b0b0b}.evidence-item b{color:#fca5a5;font-size:12px;word-break:break-word}.evidence-item small{color:#999}.evidence-item textarea{min-height:42px;resize:vertical}.captcha-field{max-width:260px}</style><style id="eternity-performance">
+
+/* Performance + responsive layer: keeps the visual identity while reducing mobile jank. */
+html{background:#050505;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{overscroll-behavior-x:none}
+img{max-width:100%;height:auto}
+.reveal{will-change:opacity,transform;contain:layout style}
+.grid,.chapters,.report-grid,.foot-cols{contain:layout style}
+@media (min-width:701px){
+  .member-card-index,.member-focus,.card{contain:layout paint}
+}
+@media (max-width:700px){
+  body{overflow-x:hidden}
+  main,section{max-width:100%;overflow-x:clip}
+  .wrap{width:min(100% - 28px,1100px)}
+  .hero{min-height:100svh;padding-top:92px}
+  .hero h1{font-size:clamp(42px,13vw,78px);line-height:.98;overflow-wrap:anywhere}
+  .hero-sub{gap:18px}
+  .grid{gap:18px}
+  .card{contain:layout paint;box-shadow:0 12px 28px #000b}
+  .card::after,.member-banner:before,.mono-panel::after{display:none!important}
+  .member-photo{will-change:auto}
+  .report-form,.report-card,.case-panel{contain:layout style}
+  input,select,textarea,button{font-size:16px;touch-action:manipulation}
+  .foot-bottom{margin-top:36px}
+}
+@media (max-width:380px){
+  .wrap{width:min(100% - 22px,1100px)}
+  .hero h1{font-size:clamp(36px,12vw,52px)}
+  .cta{padding:10px 12px}
+}
+@media (prefers-reduced-data:reduce),(update:slow){
+  .noise,.spot,.ring,.mono-glow,.grid::before,.member-line,.member-banner:before{display:none!important}
+}
+@media (hover:none),(pointer:coarse){
+  .card:hover,.card:hover .member-photo,.card:hover .member-focus{transform:none!important;filter:none!important;box-shadow:none}
+  .card{animation:none!important}
+}
+
+
+/* Second-pass performance tuning. */
+.sec{content-visibility:auto;contain-intrinsic-size:900px 720px}
+@media (min-width:901px){body{background-attachment:fixed}.noise{contain:strict}}
+@media (max-width:900px){body{background-attachment:scroll}.noise{display:none!important}header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.94)}.sec{contain-intrinsic-size:700px 820px}}
+@media (min-width:701px) and (max-width:1200px){.wrap{padding-inline:20px}.nav-links{gap:20px}}
+@media (hover:none),(pointer:coarse){.reveal{will-change:auto}.card,.member-photo{transition:none!important}.member-status::before,.focus-dot,.dot{animation:none!important}.card{transform:none!important}}
+
+</style>
+<link id="eternity-network-hints" rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://zyreuptfiqzyqulpeisz.supabase.co" crossorigin>
+<style id="eternity-performance-round3">
+/* Third-pass performance tuning. */
+:where(img,video){content-visibility:auto}
+@media (max-width:700px){:where(img,video){content-visibility:visible}}
+@media (prefers-reduced-motion:reduce),(update:slow){html{scroll-behavior:auto!important}.reveal{will-change:auto!important}}
+</style>
+<style id="members-light-mode">
+/* Membros: visual estável e leve, sem animações contínuas ou efeito 3D. */
+#membros .member,#membros .member.in,#membros .card,#membros .card *,#membros .card::before,#membros .card::after,#membros .member-banner::before,#membros .member-banner::after{animation:none!important}
+#membros .member,#membros .card,#membros .member-photo,#membros .member-focus,#membros .member-stamp{transition:none!important;transform:none!important}
+#membros .card{transform-style:flat!important;will-change:auto!important;box-shadow:0 10px 24px #0008!important}
+#membros .card::after,#membros .member-banner::before{display:none!important}
+#membros .mono-glow{animation:none!important;opacity:.12!important}
+#membros .mono-panel::after,#membros .grid::before{animation:none!important;opacity:0!important}
+#membros .ring{animation:none!important;opacity:.28!important;transform:none!important}
+#membros .member-photo{filter:saturate(.9) contrast(1.02)!important;box-shadow:0 0 0 5px #050505,0 0 0 6px var(--rcb)!important}
+#membros .member-status::before,#membros .focus-dot,.member-status::before{animation:none!important;box-shadow:none!important}
+#membros .card:hover{transform:none!important;box-shadow:0 10px 24px #0008!important;border-color:var(--rc)!important}
+#membros .card:hover .member-photo,#membros .card:hover .member-focus,#membros .card:hover .member-stamp{transform:none!important;filter:saturate(.9) contrast(1.02)!important;box-shadow:none!important}
+@media(max-width:700px){#membros .card{box-shadow:none!important}#membros .mono-panel{box-shadow:none!important}.member-photo{will-change:auto!important}}
+</style>
+
+<style id="forum-ui">
+.forum-section{background:#080808;border-top:1px solid #271012;border-bottom:1px solid #271012}
+.forum-heading{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:28px}.forum-lead{max-width:620px;color:#a1a1aa;font-size:13px;line-height:1.65;margin-top:12px}.forum-status,.forum-kicker{color:#ff6973;font:10px "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase}.forum-status{border:1px solid #5d2028;border-radius:999px;padding:8px 11px;white-space:nowrap}.forum-auth-card,.forum-profile-card,.forum-chat-card{background:#0d0d0e;border:1px solid #35161b;border-radius:16px;box-shadow:0 12px 30px #0005}.forum-auth-card{max-width:760px;padding:22px}.forum-auth-card h3,.forum-chat-head h3{margin:7px 0;font-size:20px}.forum-muted,.forum-chat-head p{color:#999;font-size:12px;line-height:1.55}.forum-auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.forum-auth-grid label{display:grid;gap:6px;color:#ff8991;font:10px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.6px}.forum-auth-grid input,.forum-auth-grid textarea{width:100%;box-sizing:border-box;margin:0;background:#080808;border-color:#3b1b20}.forum-auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.forum-auth-actions button,.forum-compose button{width:auto;margin:0}.forum-secondary,.forum-refresh{background:#18181b!important;border-color:#4b3438!important}.forum-message{min-height:18px;color:#fca5a5;font-size:12px;margin-top:12px}.forum-app{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}.forum-profile-card{align-self:start;padding:18px;display:grid;gap:12px}.forum-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#3b1016;color:#ff9aa0;font:700 20px "Unbounded",sans-serif}.forum-profile-card b{display:block;font-size:14px;overflow-wrap:anywhere}.forum-profile-card small{display:block;color:#999;font:11px "JetBrains Mono",monospace;margin-top:4px}.forum-link-button{width:100%;margin:0;padding:9px 10px;background:transparent;border:1px solid #3a2024;color:#fca5a5;font-size:11px}.forum-chat-card{min-width:0;overflow:hidden}.forum-chat-head{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px;border-bottom:1px solid #2a1518}.forum-messages{height:440px;overflow-y:auto;padding:16px;display:grid;align-content:start;gap:10px;background:#080808}.forum-message-row{display:flex;gap:10px;align-items:flex-start}.forum-message-avatar{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#321016;color:#ff9aa0;font:700 11px monospace}.forum-message-body{min-width:0;flex:1;padding:10px 12px;background:#111;border:1px solid #29171a;border-radius:4px 12px 12px 12px}.forum-message-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}.forum-message-meta b{font-size:12px;color:#fca5a5}.forum-message-meta time{color:#777;font:10px monospace}.forum-message-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#eee;font-size:13px;line-height:1.55}.forum-message-actions{float:right;display:flex;gap:5px}.forum-message-actions button{padding:2px 5px;margin:0;background:transparent;border:0;color:#999;font-size:10px}.forum-empty{color:#777;text-align:center;font-size:12px;margin:auto}.forum-compose{padding:14px;border-top:1px solid #2a1518}.forum-compose textarea{min-height:74px;resize:vertical}.forum-compose-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:8px}.forum-compose-foot small{color:#777;font-size:10px}.forum-profile-edit{margin-top:16px}.forum-wide{grid-column:1/-1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.forum-heading{align-items:flex-start;flex-direction:column}.forum-status{align-self:flex-start}.forum-auth-grid{grid-template-columns:1fr}.forum-app{grid-template-columns:1fr}.forum-profile-card{grid-template-columns:auto 1fr;align-items:center}.forum-profile-card .forum-link-button{width:auto}.forum-profile-card .forum-link-button:last-child{grid-column:2}.forum-chat-head{align-items:flex-start;flex-direction:column}.forum-messages{height:55svh;min-height:330px;max-height:520px}.forum-compose-foot{align-items:flex-start;flex-direction:column}.forum-compose-foot button{width:100%}.forum-wide{grid-column:auto}}
+</style>
+<style id="forum-public-id-style">
+.forum-profile-id{color:#ff6973!important;font-size:9px!important;letter-spacing:.6px}
+</style>
+</head>
 <body>
 <div class="noise"></div>
 
@@ -336,6 +416,7 @@
         <a class="link" onclick="scrollToId('membros')">Membros</a>
         <a class="link" onclick="scrollToId('casos')">Casos</a>
         <a class="link" onclick="scrollToId('denuncia')">Denúncia</a>
+        <a class="link" onclick="scrollToId('forum')">Fórum</a>
         <div class="socials">
           <a href="https://discord.gg/t9vTGxDaK" target="_blank" rel="noopener" aria-label="Discord">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
@@ -356,6 +437,7 @@
     <a onclick="scrollToId('membros')">Membros</a>
     <a onclick="scrollToId('casos')">Casos</a>
     <a onclick="scrollToId('denuncia')">Denúncia</a>
+    <a onclick="scrollToId('forum')">Fórum</a>
     <a href="https://discord.gg/t9vTGxDaK" target="_blank" rel="noopener">Discord</a>
     <a href="https://t.me/lucrava" target="_blank" rel="noopener">Telegram · @lucrava</a>
   </div>
@@ -407,6 +489,40 @@
       </div>
     </div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+
+<!-- FORUM -->
+<section id="forum" class="sec forum-section">
+  <div class="wrap">
+    <div class="forum-heading reveal">
+      <div><p class="tag mono">// Comunidade Eternity</p><h2 class="h2 display">Fórum de Chat</h2><p class="forum-lead">Converse com a comunidade usando um perfil público. Respeite as pessoas e não compartilhe dados privados.</p></div>
+      <span class="forum-status" id="forumStatus">Login necessário</span>
+    </div>
+    <div class="forum-auth" id="forumAuth">
+      <div class="forum-auth-card">
+        <p class="forum-kicker mono">ACESSO DA COMUNIDADE</p><h3>Entre ou crie seu perfil</h3>
+        <p class="forum-muted">Use um e-mail e senha da comunidade. Seu nome público fica separado dos dados de autenticação.</p>
+        <div class="forum-auth-grid">
+          <label>E-mail<input id="forumEmail" type="email" autocomplete="email" maxlength="180" placeholder="voce@email.com"></label>
+          <label>Senha<input id="forumPassword" type="password" autocomplete="current-password" minlength="6" maxlength="128" placeholder="Mínimo de 6 caracteres"></label>
+          <label id="forumDisplayField">Nome público<input id="forumDisplayName" maxlength="40" placeholder="Como você quer aparecer"></label>
+          <label id="forumUsernameField">@username (opcional)<input id="forumUsername" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="ex.: newox"></label>
+        </div>
+        <div class="forum-auth-actions"><button type="button" id="forumLogin">Entrar</button><button type="button" class="forum-secondary" id="forumSignup">Criar perfil</button></div>
+        <p class="forum-message" id="forumAuthMessage" role="status"></p>
+      </div>
+    </div>
+    <div class="forum-app" id="forumApp" hidden>
+      <aside class="forum-profile-card"><div class="forum-avatar" id="forumAvatar">?</div><div><b id="forumProfileName">Usuário</b><small id="forumProfileHandle"></small><small id="forumProfileId" class="forum-profile-id"></small></div><button type="button" class="forum-link-button" id="forumEditProfile">Editar perfil</button><button type="button" class="forum-link-button" id="forumLogout">Sair</button></aside>
+      <div class="forum-chat-card">
+        <div class="forum-chat-head"><div><span class="forum-kicker mono">SALA PÚBLICA</span><h3 id="forumRoomName">Geral</h3><p id="forumRoomDescription">Conversa da comunidade Eternity.</p></div><button type="button" class="forum-refresh" id="forumRefresh">Atualizar</button></div>
+        <div class="forum-messages" id="forumMessages" aria-live="polite"><p class="forum-empty">Carregando mensagens…</p></div>
+        <form class="forum-compose" id="forumCompose"><label class="sr-only" for="forumBody">Mensagem</label><textarea id="forumBody" maxlength="2000" rows="3" placeholder="Escreva uma mensagem respeitosa…" required></textarea><div class="forum-compose-foot"><small><span id="forumCount">0</span>/2000 · Não publique dados pessoais.</small><button type="submit" id="forumSend">Enviar mensagem</button></div></form>
+      </div>
+    </div>
+    <div class="forum-profile-edit" id="forumProfileEdit" hidden><div class="forum-auth-card"><h3>Editar perfil público</h3><div class="forum-auth-grid"><label>Nome público<input id="forumEditName" maxlength="40"></label><label>@username<input id="forumEditUsername" maxlength="24" pattern="[A-Za-z0-9_]{3,24}"></label><label class="forum-wide">Bio curta<textarea id="forumEditBio" maxlength="280" rows="3"></textarea></label></div><div class="forum-auth-actions"><button type="button" id="forumSaveProfile">Salvar perfil</button><button type="button" class="forum-secondary" id="forumCancelProfile">Cancelar</button></div><p class="forum-message" id="forumProfileMessage" role="status"></p></div></div>
   </div>
 </section>
 
@@ -660,14 +776,8 @@
         memberPhoto.replaceWith(fallback);
       },{once:true});
     }
-    card.addEventListener('mousemove',e=>{
-      const b=card.getBoundingClientRect();
-      const px=(e.clientX-b.left)/b.width, py=(e.clientY-b.top)/b.height;
-      card.style.transform=`rotateX(${(0.5-py)*16}deg) rotateY(${(px-0.5)*16}deg)`;
-      card.style.setProperty('--mx',(px*100)+'%'); card.style.setProperty('--my',(py*100)+'%');
-    });
-    card.addEventListener('mouseleave',()=>{card.style.transform='rotateX(0) rotateY(0)';});
-    requestAnimationFrame(()=>wrap.classList.add('in'));
+    /* Cards estáveis: sem rastreamento do mouse ou atualização por frame. */
+    wrap.classList.add('in');
     });
   }
   renderMembers();
@@ -756,7 +866,7 @@
   restoreReportDraft();
   function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); document.getElementById('mobile').style.display='none'; }
   function toggleMenu(){ const m=document.getElementById('mobile'); m.style.display=(m.style.display==='flex')?'none':'flex'; }
-  window.addEventListener('scroll',()=>{ document.getElementById('header').classList.toggle('scrolled',window.scrollY>40); });
+  /* Header scroll state is updated by the passive, frame-throttled performance layer. */
   document.getElementById('year').textContent='© '+new Date().getFullYear()+' Eternity. Todos os segredos reservados.';
 
   const io=new IntersectionObserver((entries)=>{
@@ -764,5 +874,56 @@
   },{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  const lowPower=Boolean(connection?.saveData)||/slow-2g|2g/.test(connection?.effectiveType||'')||((navigator.hardwareConcurrency||8)<=4);
+  const touch=matchMedia('(hover: none), (pointer: coarse)').matches;
+  if(lowPower||touch) root.classList.add('perf-mobile');
+  document.querySelectorAll('img').forEach((img,i)=>{
+    if(i>0 && !img.loading) img.loading='lazy';
+    if(!img.decoding) img.decoding='async';
+    img.addEventListener('error',()=>img.classList.add('media-failed'),{once:true});
+  });
+  let ticking=false;
+  const header=document.getElementById('header');
+  const update=()=>{ticking=false;if(header)header.classList.toggle('scrolled',window.scrollY>40)};
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const apply=()=>root.classList.toggle('motion-reduced',reduce.matches);
+  apply(); reduce.addEventListener?.('change',apply);
+})();
+</script>
+
+
+<script id="forum-script">
+(function(){
+  const $=id=>document.getElementById(id), api=window.supabase?.createClient?.(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+  if(!api)return;
+  let session=null, profile=null, room=null, poll=null;
+  const auth=$('forumAuth'), app=$('forumApp'), status=$('forumStatus'), messages=$('forumMessages');
+  const esc=v=>String(v??'');
+  const initials=v=>esc(v||'?').trim().slice(0,1).toUpperCase()||'?';
+  const setMessage=(id,text)=>{const el=$(id);if(el)el.textContent=text||''};
+  const showAuth=()=>{auth.hidden=false;app.hidden=true;status.textContent='Login necessário';if(poll){clearInterval(poll);poll=null}};
+  const showApp=()=>{auth.hidden=true;app.hidden=false;status.textContent='Comunidade conectada'};
+  function renderProfile(){if(!profile)return;$('forumProfileName').textContent=profile.display_name;$('forumProfileHandle').textContent=profile.username?'@'+profile.username:'Perfil da comunidade';$('forumProfileId').textContent=profile.public_id?'ID público: '+profile.public_id:'';$('forumAvatar').textContent=initials(profile.display_name);}
+  async function loadProfile(){if(!session)return;let q=await api.from('forum_profiles') .select('user_id,public_id,display_name,username,bio').eq('user_id',session.user.id).maybeSingle();if(q.error){setMessage('forumAuthMessage','Não foi possível carregar o perfil.');return}if(!q.data){const name=(session.user.user_metadata?.display_name||session.user.email?.split('@')[0]||'Usuário Eternity').slice(0,40);q=await api.from('forum_profiles').insert({user_id:session.user.id,display_name:name}).select('user_id,public_id,display_name,username,bio').single()}profile=q.data;renderProfile();}
+  async function loadRoom(){const q=await api.from('forum_rooms').select('id,name,description').eq('slug','geral').maybeSingle();if(q.error||!q.data){setMessage('forumAuthMessage','A sala do fórum ainda não está disponível.');return false}room=q.data;$('forumRoomName').textContent=room.name;$('forumRoomDescription').textContent=room.description;return true;}
+  async function loadMessages(){if(!room||!session)return;const q=await api.from('forum_messages').select('id,user_id,body,created_at,edited_at,forum_profiles(display_name,username)').eq('room_id',room.id).order('created_at',{ascending:false}).limit(80);if(q.error){messages.innerHTML='<p class="forum-empty">Não foi possível carregar as mensagens agora.</p>';return}const rows=(q.data||[]).reverse();messages.replaceChildren();if(!rows.length){messages.innerHTML='<p class="forum-empty">Seja a primeira pessoa a escrever na sala Geral.</p>';return}rows.forEach(renderMessage);messages.scrollTop=messages.scrollHeight;}
+  function renderMessage(row){const p=row.forum_profiles||{};const wrap=document.createElement('article');wrap.className='forum-message-row';const av=document.createElement('div');av.className='forum-message-avatar';av.textContent=initials(p.display_name);const body=document.createElement('div');body.className='forum-message-body';const meta=document.createElement('div');meta.className='forum-message-meta';const name=document.createElement('b');name.textContent=p.display_name||'Usuário Eternity';const time=document.createElement('time');time.textContent=new Date(row.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});meta.append(name,time);if(row.edited_at){const edited=document.createElement('time');edited.textContent='editada';meta.append(edited)}const text=document.createElement('div');text.className='forum-message-text';text.textContent=row.body;body.append(meta,text);if(row.user_id===session.user.id){const actions=document.createElement('div');actions.className='forum-message-actions';const edit=document.createElement('button');edit.type='button';edit.textContent='editar';edit.onclick=()=>editMessage(row);const del=document.createElement('button');del.type='button';del.textContent='excluir';del.onclick=()=>deleteMessage(row.id);actions.append(edit,del);meta.append(actions)}wrap.append(av,body);messages.append(wrap);}
+  async function editMessage(row){const next=prompt('Editar mensagem:',row.body);if(next===null||!next.trim()||next.trim().length>2000)return;const q=await api.from('forum_messages').update({body:next.trim(),updated_at:new Date().toISOString(),edited_at:new Date().toISOString()}).eq('id',row.id).eq('user_id',session.user.id);if(q.error)setMessage('forumAuthMessage','Não foi possível editar a mensagem.');else loadMessages();}
+  async function deleteMessage(id){if(!confirm('Excluir esta mensagem?'))return;const q=await api.from('forum_messages').delete().eq('id',id).eq('user_id',session.user.id);if(q.error)setMessage('forumAuthMessage','Não foi possível excluir a mensagem.');else loadMessages();}
+  async function openForum(){if(!session){showAuth();return}showApp();await loadProfile();if(await loadRoom()){await loadMessages();if(!poll)poll=setInterval(loadMessages,20000)}}
+  async function login(){const email=$('forumEmail').value.trim(),password=$('forumPassword').value;if(!email||!password){setMessage('forumAuthMessage','Informe e-mail e senha.');return}setMessage('forumAuthMessage','Entrando…');const q=await api.auth.signInWithPassword({email,password});if(q.error){setMessage('forumAuthMessage','Não foi possível entrar. Confira e-mail e senha.');return}session=q.data.session;await openForum();}
+  async function signup(){const email=$('forumEmail').value.trim(),password=$('forumPassword').value,name=$('forumDisplayName').value.trim(),username=$('forumUsername').value.trim().replace(/^@/,'');if(!email||password.length<6||name.length<2){setMessage('forumAuthMessage','Preencha e-mail, senha de 6+ caracteres e nome público.');return}if(username&&!/^[A-Za-z0-9_]{3,24}$/.test(username)){setMessage('forumAuthMessage','O @username deve ter 3–24 letras, números ou _.');return}setMessage('forumAuthMessage','Criando perfil…');const q=await api.auth.signUp({email,password,options:{data:{display_name:name}}});if(q.error){setMessage('forumAuthMessage','Não foi possível criar o perfil: '+q.error.message);return}if(!q.data.session){setMessage('forumAuthMessage','Perfil criado. Confirme o e-mail para entrar.');return}session=q.data.session;const up=await api.from('forum_profiles').update({display_name:name,username:username||null}).eq('user_id',session.user.id);if(up.error&&/unique/i.test(up.error.message))setMessage('forumAuthMessage','Esse @username já está em uso.');await openForum();}
+  async function saveProfile(){const name=$('forumEditName').value.trim(),username=$('forumEditUsername').value.trim().replace(/^@/,''),bio=$('forumEditBio').value.trim();if(name.length<2||name.length>40||username&&!/^[A-Za-z0-9_]{3,24}$/.test(username)){setMessage('forumProfileMessage','Confira nome e @username.');return}const q=await api.from('forum_profiles').update({display_name:name,username:username||null,bio,updated_at:new Date().toISOString()}).eq('user_id',session.user.id);if(q.error){setMessage('forumProfileMessage',/unique/i.test(q.error.message)?'Esse @username já está em uso.':'Não foi possível salvar.');return}profile={...profile,display_name:name,username:username||null,bio};renderProfile();$('forumProfileEdit').hidden=true;}
+  $('forumLogin').onclick=login;$('forumSignup').onclick=signup;$('forumRefresh').onclick=loadMessages;$('forumLogout').onclick=async()=>{await api.auth.signOut();session=null;profile=null;showAuth()};$('forumBody').addEventListener('input',e=>$('forumCount').textContent=e.target.value.length);$('forumCompose').onsubmit=async e=>{e.preventDefault();const body=$('forumBody').value.trim();if(!body||!room||!session)return;const btn=$('forumSend');btn.disabled=true;const q=await api.from('forum_messages').insert({room_id:room.id,user_id:session.user.id,body}).select('id').single();btn.disabled=false;if(q.error){setMessage('forumAuthMessage','Não foi possível enviar.');return}$('forumBody').value='';$('forumCount').textContent='0';loadMessages()};$('forumEditProfile').onclick=()=>{$('forumEditName').value=profile?.display_name||'';$('forumEditUsername').value=profile?.username||'';$('forumEditBio').value=profile?.bio||'';$('forumProfileEdit').hidden=false};$('forumCancelProfile').onclick=()=>{$('forumProfileEdit').hidden=true};$('forumSaveProfile').onclick=saveProfile;
+  api.auth.getSession().then(({data})=>{session=data.session;openForum()});api.auth.onAuthStateChange((_event,next)=>{session=next;if(session)openForum();else showAuth()});
+})();
+</script>
+
 </body>
 </html>
