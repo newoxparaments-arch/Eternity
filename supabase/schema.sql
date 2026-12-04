@@ -442,3 +442,10 @@ create policy "forum users can read forum attachments" on storage.objects
       where a.storage_path = name and r.is_public = true
     )
   );
+
+
+-- A leitura permanece autenticada; o bucket continua privado e as URLs são temporárias.
+drop policy if exists "forum users can read forum attachments" on storage.objects;
+create policy "forum users can read forum attachments" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'forum-attachments');
