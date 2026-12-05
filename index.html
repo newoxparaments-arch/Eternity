@@ -941,6 +941,26 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   #forum .forum-compose textarea{min-height:42px!important;font-size:12px!important}
 }
 </style>
+<style id="forum-profile-modal-hidden-fix">
+/* O atributo hidden precisa vencer as regras de display do modal. */
+.forum-public-profile[hidden]{display:none!important}
+@media(min-width:761px){
+  #forum .forum-chat-card{max-width:860px!important;height:calc(100vh - 220px)!important}
+  #forum .forum-chat-head{min-height:64px!important;padding:8px 16px 7px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:15px!important}
+  #forum .forum-chat-head h3{font-size:22px!important;margin-top:1px!important}
+  #forum .forum-chat-head p{font-size:10px!important;margin-top:0!important}
+  #forum .forum-messages{padding:7px 16px 10px!important;gap:4px!important}
+  #forum .forum-message-row{gap:6px!important}
+  #forum .forum-message-avatar{width:26px!important;height:26px!important;flex-basis:26px!important}
+  #forum .forum-message-body{padding:5px 8px!important}
+  #forum .forum-message-text{font-size:11px!important;line-height:1.2!important}
+  #forum .forum-message-meta{margin-bottom:0!important}
+  #forum .forum-message-meta b{font-size:10px!important}
+  #forum .forum-compose{padding:5px 16px 7px!important}
+  #forum .forum-compose textarea{min-height:38px!important;font-size:12px!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
