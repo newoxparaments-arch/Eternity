@@ -920,6 +920,27 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   #forum .forum-compose textarea{min-height:48px!important;font-size:13px!important}
 }
 </style>
+<style id="forum-remove-header-orb">
+/* A bola do cabeçalho não é o perfil público; ocultar sem remover avatares das mensagens. */
+#forum .forum-profile-card,#forum .forum-chat-logo{display:none!important}
+@media(min-width:761px){
+  #forum .forum-chat-card{max-width:900px!important;height:calc(100vh - 300px)!important}
+  #forum .forum-chat-head{min-height:72px!important;padding:10px 18px 9px!important}
+  #forum .forum-chat-title{gap:0!important}
+  #forum .forum-chat-head .forum-kicker{font-size:16px!important}
+  #forum .forum-chat-head h3{font-size:24px!important;margin-top:2px!important}
+  #forum .forum-chat-head p{font-size:11px!important;margin-top:1px!important}
+  #forum .forum-messages{padding:9px 18px 12px!important;gap:5px!important}
+  #forum .forum-message-row{gap:7px!important}
+  #forum .forum-message-avatar{width:28px!important;height:28px!important;flex-basis:28px!important}
+  #forum .forum-message-body{padding:6px 9px!important}
+  #forum .forum-message-text{font-size:11px!important;line-height:1.25!important}
+  #forum .forum-message-meta{margin-bottom:1px!important}
+  #forum .forum-message-meta b{font-size:10px!important}
+  #forum .forum-compose{padding:6px 18px 8px!important}
+  #forum .forum-compose textarea{min-height:42px!important;font-size:12px!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
