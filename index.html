@@ -558,6 +558,46 @@ img{max-width:100%;height:auto}
   }
 </style>
 
+
+<style id="mobile-active-tab-scroll-fix">
+  @media (max-width:760px){
+    /* O corpo continua travado entre abas, mas a aba aberta pode rolar seu próprio conteúdo. */
+    body.mobile-section-mode > section.mobile-view-active,
+    body.mobile-section-mode > footer.mobile-view-active{
+      display:block!important;
+      height:100svh!important;
+      min-height:100svh!important;
+      max-height:100svh!important;
+      overflow-x:hidden!important;
+      overflow-y:auto!important;
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+      padding-top:76px;
+      padding-bottom:32px;
+    }
+    body.mobile-section-mode > section#hero.mobile-view-active{
+      display:flex!important;
+      overflow:hidden!important;
+      padding-top:64px;
+      padding-bottom:0;
+    }
+    body.mobile-section-mode > section#forum.mobile-view-active .forum-chat-card{
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+    }
+    body.mobile-section-mode > section#forum.mobile-view-active .forum-messages{
+      overflow-y:auto!important;
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+    body.mobile-section-mode > section#forum.mobile-view-active .forum-compose{
+      position:relative;
+      z-index:2;
+    }
+  }
+</style>
+
 </head>
 <body>
 <div class="noise"></div>
@@ -591,6 +631,7 @@ img{max-width:100%;height:auto}
     </nav>
   </div>
   <div class="mobile" id="mobile">
+    <a onclick="scrollToId('hero')">Início</a>
     <a onclick="scrollToId('sobre')">Sobre Nós</a>
     <a onclick="scrollToId('membros')">Membros</a>
     <a onclick="scrollToId('casos')">Casos</a>
@@ -1026,6 +1067,7 @@ img{max-width:100%;height:auto}
     const target=document.getElementById(id);if(!target)return false;
     document.querySelectorAll('.mobile-view-active').forEach(el=>el.classList.remove('mobile-view-active'));
     target.classList.add('mobile-view-active');
+    target.scrollTop=0;
     window.scrollTo({top:0,behavior:'smooth'});
     return true;
   }
