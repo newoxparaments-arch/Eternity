@@ -329,8 +329,11 @@ values ('geral', 'Geral', 'Conversa da comunidade Eternity.', true)
 on conflict (slug) do nothing;
 
 alter table public.forum_profiles enable row level security;
+alter table public.forum_profiles force row level security;
 alter table public.forum_rooms enable row level security;
+alter table public.forum_rooms force row level security;
 alter table public.forum_messages enable row level security;
+alter table public.forum_messages force row level security;
 revoke all on public.forum_profiles, public.forum_rooms, public.forum_messages from anon;
 grant select, insert, update on public.forum_profiles to authenticated;
 grant select on public.forum_rooms to authenticated;
@@ -420,6 +423,7 @@ create table if not exists public.forum_message_attachments (
 );
 create index if not exists forum_message_attachments_message_idx on public.forum_message_attachments(message_id, id);
 alter table public.forum_message_attachments enable row level security;
+alter table public.forum_message_attachments force row level security;
 revoke all on public.forum_message_attachments from anon, authenticated;
 grant select on public.forum_message_attachments to authenticated;
 drop policy if exists "authenticated can read forum message attachments" on public.forum_message_attachments;
