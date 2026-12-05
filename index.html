@@ -773,6 +773,21 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   #forum .forum-profile-card:before{top:7px;right:8px;font-size:6px}
 }
 </style>
+<style id="forum-desktop-field-notes-hero">
+@media(min-width:761px){
+  #forum>.wrap{padding-left:clamp(12px,1.5vw,28px);padding-right:clamp(12px,1.5vw,28px)}
+  #forum .forum-app{width:100vw!important;max-width:none!important;margin-left:50%;transform:translateX(-50%);padding:0 clamp(12px,1.5vw,28px);box-sizing:border-box}
+  #forum .forum-chat-card{width:100%;min-height:calc(100vh - 190px)!important;border-radius:24px}
+  #forum .forum-chat-head{min-height:210px;padding:46px clamp(28px,5vw,96px) 38px!important;box-sizing:border-box;align-items:center}
+  #forum .forum-chat-title{width:100%;min-width:0;gap:24px}
+  #forum .forum-chat-title>div{flex:1;min-width:0}
+  #forum .forum-chat-logo{width:70px;height:70px;flex:none}
+  #forum .forum-chat-head .forum-kicker{display:block;font-size:clamp(28px,3.2vw,58px)!important;letter-spacing:clamp(3px,.45vw,8px)!important;line-height:1.15!important;white-space:nowrap}
+  #forum .forum-chat-head h3{font-size:clamp(36px,4.5vw,76px)!important;line-height:1.08;margin-top:16px!important}
+  #forum .forum-chat-head p{font-size:clamp(15px,1.3vw,22px);margin-top:12px}
+  #forum .forum-messages{min-height:0!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
