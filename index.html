@@ -879,6 +879,27 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   .forum-public-profile-card{top:56%!important}
 }
 </style>
+<style id="forum-desktop-profile-hidden-compact">
+@media(min-width:761px){
+  #forum .forum-profile-card{display:none!important}
+  #forum .forum-chat-card{width:100%!important;max-width:1200px!important;height:calc(100vh - 220px)!important;min-height:0!important;margin:0 auto!important;border-radius:18px!important}
+  #forum .forum-chat-head{min-height:104px!important;padding:18px 28px 16px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:20px!important;letter-spacing:.1em!important;line-height:1.2!important}
+  #forum .forum-chat-head h3{font-size:32px!important;margin-top:4px!important}
+  #forum .forum-chat-head p{font-size:13px!important;margin-top:3px!important}
+  #forum .forum-messages{padding:16px 28px 22px!important;gap:9px!important}
+  #forum .forum-message-row{gap:10px!important}
+  #forum .forum-message-avatar{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:11px!important}
+  #forum .forum-message-body{padding:9px 13px!important;border-radius:5px 16px 16px 16px!important}
+  #forum .forum-message-text{font-size:13px!important;line-height:1.4!important}
+  #forum .forum-message-meta{margin-bottom:3px!important}
+  #forum .forum-message-meta b{font-size:12px!important}
+  #forum .forum-compose{padding:11px 28px 15px!important}
+  #forum .forum-compose textarea{min-height:56px!important;font-size:14px!important}
+}
+.forum-public-profile{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:16px!important;overflow-y:auto!important}
+.forum-public-profile-card{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin:0!important;width:min(100%,390px)!important}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
