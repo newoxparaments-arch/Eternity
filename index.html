@@ -854,6 +854,17 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-compose-foot button{min-height:30px!important;padding:6px 10px!important}
 }
 </style>
+<style id="forum-pc-scroll-final">
+@media(min-width:761px){
+  body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+  #forum>.wrap{height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}
+  #forum .forum-app{height:calc(100dvh - 78px)!important;min-height:0!important;flex:0 0 auto!important;overflow:hidden!important}
+  #forum .forum-chat-card{height:100%!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  #forum .forum-chat-head{flex:0 0 auto!important}
+  #forum .forum-messages{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;scrollbar-gutter:stable!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+  #forum .forum-compose{flex:0 0 auto!important;position:relative!important;z-index:3!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
