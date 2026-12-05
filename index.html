@@ -900,6 +900,26 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
 .forum-public-profile{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:16px!important;overflow-y:auto!important}
 .forum-public-profile-card{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin:0!important;width:min(100%,390px)!important}
 </style>
+<style id="forum-remove-profile-orb-compact">
+/* Não mostrar o cartão/avatar do perfil próprio dentro da tela do Fórum. */
+#forum .forum-profile-card{display:none!important}
+@media(min-width:761px){
+  #forum .forum-chat-card{max-width:1040px!important;height:calc(100vh - 260px)!important;border-radius:16px!important}
+  #forum .forum-chat-head{min-height:86px!important;padding:14px 22px 12px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:18px!important;letter-spacing:.08em!important}
+  #forum .forum-chat-head h3{font-size:28px!important;margin-top:3px!important}
+  #forum .forum-chat-head p{font-size:12px!important;margin-top:2px!important}
+  #forum .forum-messages{padding:12px 22px 16px!important;gap:7px!important}
+  #forum .forum-message-row{gap:8px!important}
+  #forum .forum-message-avatar{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:10px!important}
+  #forum .forum-message-body{padding:7px 11px!important;border-radius:4px 14px 14px 14px!important}
+  #forum .forum-message-text{font-size:12px!important;line-height:1.3!important}
+  #forum .forum-message-meta{margin-bottom:2px!important}
+  #forum .forum-message-meta b{font-size:11px!important}
+  #forum .forum-compose{padding:8px 22px 11px!important}
+  #forum .forum-compose textarea{min-height:48px!important;font-size:13px!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
