@@ -728,6 +728,27 @@ img{max-width:100%;height:auto}
   #forum .forum-auth-grid input[type=file]{min-height:auto;padding:12px;cursor:pointer}
 }
 </style>
+<style id="forum-unified-full-viewport">
+/* O Fórum usa a mesma leitura simples do celular em qualquer tamanho de tela. */
+#forum{width:100vw!important;max-width:none!important;min-height:100vh;box-sizing:border-box;position:relative;left:50%;margin-left:-50vw;overflow:hidden}
+#forum>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding-left:clamp(10px,2.4vw,36px);padding-right:clamp(10px,2.4vw,36px);box-sizing:border-box}
+#forum .forum-heading{width:100%;max-width:none;box-sizing:border-box}
+#forum .forum-app{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px;box-sizing:border-box}
+#forum .forum-profile-card,#forum .forum-rooms-box,#forum .forum-chat-card{width:100%;min-width:0;box-sizing:border-box}
+#forum .forum-profile-card{position:relative;top:auto}
+#forum .forum-rooms-box{grid-column:1}
+#forum .forum-chat-card{grid-column:1;height:calc(100vh - 230px);min-height:560px!important;display:flex;flex-direction:column}
+#forum .forum-chat-head{flex:0 0 auto}
+#forum .forum-messages{flex:1 1 auto;width:100%;height:auto!important;min-height:0!important;overflow-y:auto;box-sizing:border-box}
+#forum .forum-compose{flex:0 0 auto}
+@media(max-width:760px){
+  #forum{left:auto;margin-left:0;width:100%!important;min-height:100svh}
+  #forum>.wrap{padding-left:7px;padding-right:7px}
+  #forum .forum-app{gap:12px}
+  #forum .forum-chat-card{height:auto;min-height:0!important}
+  #forum .forum-messages{height:68svh!important;min-height:430px!important;max-height:720px}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
