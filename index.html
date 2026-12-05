@@ -598,6 +598,12 @@ img{max-width:100%;height:auto}
   }
 </style>
 
+
+<style id="mobile-dots-hint-style">
+  .mobile-dots-hint{color:var(--blood);font-size:26px;line-height:.7;font-weight:700}
+  @media(min-width:761px){.mobile-dots-hint{display:none}}
+</style>
+
 </head>
 <body>
 <div class="noise"></div>
@@ -657,8 +663,8 @@ img{max-width:100%;height:auto}
     </div>
   </div>
   <div class="scrolldown">
-    <span class="mono">Role para investigar</span>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    <span class="mono">Navegue pelos 3 pontinhos</span>
+    <span class="mobile-dots-hint" aria-hidden="true">⋮</span>
   </div>
 </section>
 
