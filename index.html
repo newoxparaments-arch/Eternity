@@ -800,6 +800,60 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-compose-foot button{width:100%!important}
 }
 </style>
+<style id="forum-layout-v5-expanded">
+/* Expansão final: máxima área para conversa em mobile e desktop. */
+#forum>.wrap{padding:3px 2px 5px!important}
+#forum .forum-app{width:100vw!important;max-width:none!important;margin-left:50%!important;transform:translateX(-50%)!important;padding:0 2px!important;grid-template-rows:38px 34px minmax(0,1fr)!important;gap:4px!important}
+#forum .forum-chat-head{min-height:58px!important;padding:8px 14px!important}
+#forum .forum-chat-logo{width:28px!important;height:28px!important;flex-basis:28px!important}
+#forum .forum-chat-head .forum-kicker{font-size:clamp(14px,1.7vw,22px)!important}
+#forum .forum-chat-head h3{font-size:clamp(19px,2.2vw,30px)!important}
+#forum .forum-chat-head p{font-size:10px!important;margin-top:2px!important}
+#forum .forum-messages{padding:10px 14px!important;gap:8px!important}
+#forum .forum-message-row{gap:8px!important}
+#forum .forum-message-body{padding:9px 12px!important}
+#forum .forum-message-text{font-size:14px!important;line-height:1.42!important}
+#forum .forum-compose{padding:7px 10px 8px!important}
+#forum .forum-compose textarea{min-height:42px!important;max-height:90px!important;padding:9px 10px!important;font-size:13px!important}
+@media(min-width:1200px){
+  #forum .forum-messages{padding-left:18px!important;padding-right:18px!important}
+}
+@media(max-width:760px){
+  body.mobile-section-mode>section#forum.mobile-view-active{padding-top:52px!important}
+  #forum>.wrap{padding:2px 0 4px!important}
+  #forum .forum-app{width:100vw!important;padding:0!important;grid-template-rows:32px 30px minmax(0,1fr)!important;gap:3px!important}
+  #forum .forum-profile-card{padding:3px 5px!important;gap:4px!important;border-radius:6px!important}
+  #forum .forum-profile-card .forum-avatar{width:24px!important;height:24px!important}
+  #forum .forum-profile-card .forum-link-button{min-height:20px!important;padding:2px 5px!important;font-size:7px!important}
+  #forum .forum-rooms-box{grid-template-columns:92px minmax(0,1fr)!important;gap:4px!important;padding:3px 5px!important;border-radius:6px!important}
+  #forum .forum-rooms-heading .forum-kicker{font-size:7px!important}
+  #forum .forum-rooms-heading b{font-size:9px!important}
+  #forum .forum-rooms-heading small{display:none!important}
+  #forum .forum-room-list{height:22px!important}
+  #forum .forum-chat-card{border-radius:8px!important}
+  #forum .forum-chat-head{min-height:46px!important;padding:6px 7px!important}
+  #forum .forum-chat-logo{width:22px!important;height:22px!important;flex-basis:22px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:12px!important}
+  #forum .forum-chat-head h3{font-size:16px!important;margin-top:2px!important}
+  #forum .forum-chat-head p{display:none!important}
+  #forum .forum-refresh{min-height:22px!important;padding:3px 6px!important;font-size:7px!important}
+  #forum .forum-messages{padding:7px 4px!important;gap:6px!important}
+  #forum .forum-message-row{gap:6px!important}
+  #forum .forum-message-avatar{width:28px!important;height:28px!important;flex-basis:28px!important}
+  #forum .forum-message-body{padding:7px 9px!important}
+  #forum .forum-message-meta{margin-bottom:2px!important}
+  #forum .forum-message-meta b{font-size:10px!important}
+  #forum .forum-message-meta time{font-size:8px!important}
+  #forum .forum-message-text{font-size:13px!important;line-height:1.35!important}
+  #forum .forum-message-gallery img{min-height:60px!important;max-height:125px!important}
+  #forum .forum-compose{padding:5px 5px 6px!important}
+  #forum .forum-compose textarea{min-height:38px!important;max-height:75px!important;font-size:12px!important}
+  #forum .forum-attachment-tools{gap:5px!important;font-size:8px!important}
+  #forum .forum-compose-foot{gap:5px!important}
+  #forum .forum-compose-foot small{font-size:8px!important}
+  #forum .forum-compose-foot button{min-height:30px!important;padding:6px 10px!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
