@@ -532,6 +532,32 @@ img{max-width:100%;height:auto}
   @media(min-width:1100px){#forum .forum-app{grid-template-columns:minmax(280px,330px) minmax(0,1fr)}.forum-rooms-box{position:sticky;top:86px}}
   @media(max-width:760px){#forum .forum-app{grid-template-columns:1fr!important}.forum-rooms-box{grid-column:auto;padding:14px;border-radius:15px}.forum-room-list{gap:6px}.forum-room-button{padding:11px 12px}}
 </style>
+
+<style id="mobile-single-view-navigation">
+  @media (max-width:760px){
+    /* No celular, uma área por vez; a troca acontece pelo menu superior. */
+    html:has(body.mobile-section-mode){overflow:hidden!important}
+    body.mobile-section-mode{height:100svh!important;overflow:hidden!important}
+    body.mobile-section-mode > .marquee,
+    body.mobile-section-mode > section,
+    body.mobile-section-mode > footer{display:none!important}
+    body.mobile-section-mode > section.mobile-view-active{display:flex!important}
+    body.mobile-section-mode > footer.mobile-view-active{display:block!important}
+    body.mobile-section-mode > section#forum.mobile-view-active{display:block!important}
+    body.mobile-section-mode > section#sobre.mobile-view-active,
+    body.mobile-section-mode > section#membros.mobile-view-active,
+    body.mobile-section-mode > section#casos.mobile-view-active,
+    body.mobile-section-mode > section#denuncia.mobile-view-active{display:block!important}
+    body.mobile-section-mode > section#hero.mobile-view-active{min-height:100svh}
+    .mobile-view-active{scroll-margin-top:0!important}
+    header .burger{width:44px;height:44px;display:grid;place-items:center;border:1px solid #4d2026;border-radius:50%;background:#12090b;color:#fff}
+    header .burger svg{width:25px;height:25px}
+    header .burger:hover{border-color:#e50914;background:#210d11}
+    header .mobile{max-height:calc(100svh - 64px);overflow-y:auto}
+    header .mobile a:first-child{color:#ff6973}
+  }
+</style>
+
 </head>
 <body>
 <div class="noise"></div>
@@ -559,8 +585,8 @@ img{max-width:100%;height:auto}
         </div>
         <button class="cta" onclick="scrollToId('denuncia')">Reportar</button>
       </div>
-      <button class="burger" onclick="toggleMenu()" aria-label="Menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <button class="burger" onclick="toggleMenu()" aria-label="Abrir menu de áreas" aria-controls="mobile" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
       </button>
     </nav>
   </div>
@@ -994,8 +1020,20 @@ img{max-width:100%;height:auto}
   function restoreReportDraft(){try{const draft=JSON.parse(sessionStorage.getItem(REPORT_DRAFT_KEY)||'null');if(!draft)return;reportDraftFields.forEach(id=>{const el=document.getElementById(id);if(!el||draft[id]===undefined)return;if(el.type==='checkbox')el.checked=Boolean(draft[id]);else el.value=String(draft[id])})}catch(_){} }
   reportDraftFields.forEach(id=>{const el=document.getElementById(id);el?.addEventListener('input',saveReportDraft);el?.addEventListener('change',saveReportDraft)});
   restoreReportDraft();
-  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); document.getElementById('mobile').style.display='none'; }
-  function toggleMenu(){ const m=document.getElementById('mobile'); m.style.display=(m.style.display==='flex')?'none':'flex'; }
+  const isMobileSectionMode=()=>window.matchMedia('(max-width: 760px)').matches;
+  function setMobileView(id){
+    if(!isMobileSectionMode())return false;
+    const target=document.getElementById(id);if(!target)return false;
+    document.querySelectorAll('.mobile-view-active').forEach(el=>el.classList.remove('mobile-view-active'));
+    target.classList.add('mobile-view-active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    return true;
+  }
+  function scrollToId(id){
+    if(isMobileSectionMode()&&document.body.classList.contains('mobile-section-mode')){setMobileView(id);document.getElementById('mobile').style.display='none';document.querySelector('.burger')?.setAttribute('aria-expanded','false');return}
+    document.getElementById(id).scrollIntoView({behavior:'smooth'}); document.getElementById('mobile').style.display='none';
+  }
+  function toggleMenu(){ const m=document.getElementById('mobile'),button=document.querySelector('.burger');const open=m.style.display==='flex';m.style.display=open?'none':'flex';button?.setAttribute('aria-expanded',String(!open)); }
   /* Header scroll state is updated by the passive, frame-throttled performance layer. */
   document.getElementById('year').textContent='© '+new Date().getFullYear()+' Eternity. Todos os segredos reservados.';
 
@@ -1003,6 +1041,19 @@ img{max-width:100%;height:auto}
     entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   },{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  if(window.matchMedia('(max-width: 760px)').matches){
+    document.body.classList.add('mobile-section-mode');
+    document.getElementById('hero')?.classList.add('mobile-view-active');
+  }
+  window.addEventListener('resize',()=>{
+    if(window.matchMedia('(max-width: 760px)').matches){
+      document.body.classList.add('mobile-section-mode');
+      if(!document.querySelector('.mobile-view-active'))document.getElementById('hero')?.classList.add('mobile-view-active');
+    }else{
+      document.body.classList.remove('mobile-section-mode');
+      document.querySelectorAll('.mobile-view-active').forEach(el=>el.classList.remove('mobile-view-active'));
+    }
+  });
 </script>
 
 <script>
