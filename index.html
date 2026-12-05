@@ -788,6 +788,24 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   #forum .forum-messages{min-height:0!important}
 }
 </style>
+<style id="forum-desktop-chat-room">
+@media(min-width:761px){
+  #forum .forum-chat-card{height:auto!important;min-height:calc(100vh - 120px)!important}
+  #forum .forum-chat-head{min-height:150px;padding:28px clamp(24px,4vw,72px) 24px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:clamp(24px,2.5vw,44px)!important}
+  #forum .forum-chat-head h3{font-size:clamp(32px,3.6vw,60px)!important;margin-top:10px!important}
+  #forum .forum-chat-head p{font-size:16px;margin-top:8px}
+  #forum .forum-messages{height:calc(100vh - 330px)!important;min-height:640px!important;max-height:none!important;padding:32px clamp(24px,5vw,90px) 44px!important;gap:20px}
+  #forum .forum-message-row{max-width:1500px!important;gap:18px}
+  #forum .forum-message-avatar{width:48px;height:48px;flex-basis:48px;font-size:14px}
+  #forum .forum-message-body{padding:18px 22px;border-radius:8px 24px 24px 24px}
+  #forum .forum-message-text{font-size:18px;line-height:1.7}
+  #forum .forum-message-meta b{font-size:15px}
+  #forum .forum-message-meta time{font-size:11px}
+  #forum .forum-compose{padding:24px clamp(24px,5vw,90px) 28px!important}
+  #forum .forum-compose textarea{min-height:110px;font-size:16px}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
