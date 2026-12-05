@@ -696,59 +696,6 @@ img{max-width:100%;height:auto}
   </div>
 </section>
 
-<style id="forum-desktop-fullscreen-and-profile">
-@media(min-width:761px){
-  #forum{min-height:calc(100vh - 76px);display:flex;align-items:stretch}
-  #forum>.wrap{width:100%!important;max-width:none!important;min-height:calc(100vh - 76px);display:flex;flex-direction:column;padding-left:clamp(24px,4vw,72px);padding-right:clamp(24px,4vw,72px);box-sizing:border-box}
-  #forum .forum-heading{width:min(100%,1800px);margin:0 auto 24px;padding-top:28px}
-  #forum .forum-auth{width:100%;display:flex;justify-content:center;flex:1;align-items:flex-start;padding:10px 0 42px}
-  #forum .forum-auth-card{width:min(100%,1040px);max-width:none;padding:32px 38px;border-radius:24px}
-  #forum .forum-auth-card h3{font-size:28px;margin-top:8px}
-  #forum .forum-auth-card .forum-muted{font-size:14px;max-width:780px}
-  #forum .forum-auth-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
-  #forum .forum-auth-grid label{font-size:11px}
-  #forum .forum-auth-grid input,#forum .forum-auth-grid textarea{font-size:15px;min-height:52px;padding:14px 16px}
-  #forum .forum-auth-actions{margin-top:22px}
-  #forum .forum-auth-actions button{min-height:50px;padding:13px 24px}
-  #forum .forum-app{width:100%;max-width:1800px;flex:1;min-height:calc(100vh - 250px);margin:0 auto}
-  #forum .forum-chat-card{min-height:calc(100vh - 250px)}
-  #forum .forum-messages{height:calc(100vh - 430px);min-height:520px}
-  #forum .forum-profile-edit{width:100%;max-width:1800px;margin:0 auto 24px}
-  #forum .forum-profile-edit .forum-auth-card{max-width:none}
-}
-</style>
-<style id="forum-desktop-true-fullscreen">
-@media(min-width:761px){
-  #forum .forum-app{height:calc(100vh - 205px);min-height:560px!important;flex:1;align-items:stretch}
-  #forum .forum-chat-card{height:100%;min-height:0!important;display:flex;flex-direction:column}
-  #forum .forum-chat-head{flex:0 0 auto}
-  #forum .forum-messages{flex:1 1 auto;height:auto!important;min-height:0!important;overflow-y:auto}
-  #forum .forum-compose{flex:0 0 auto}
-  #forum .forum-auth-grid .forum-avatar-help{font-size:10px;color:#a9979a;text-transform:none;letter-spacing:0}
-  #forum .forum-auth-grid input[type=file]{min-height:auto;padding:12px;cursor:pointer}
-}
-</style>
-<style id="forum-unified-full-viewport">
-/* O Fórum usa a mesma leitura simples do celular em qualquer tamanho de tela. */
-#forum{width:100vw!important;max-width:none!important;min-height:100vh;box-sizing:border-box;position:relative;left:50%;margin-left:-50vw;overflow:hidden}
-#forum>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding-left:clamp(10px,2.4vw,36px);padding-right:clamp(10px,2.4vw,36px);box-sizing:border-box}
-#forum .forum-heading{width:100%;max-width:none;box-sizing:border-box}
-#forum .forum-app{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px;box-sizing:border-box}
-#forum .forum-profile-card,#forum .forum-rooms-box,#forum .forum-chat-card{width:100%;min-width:0;box-sizing:border-box}
-#forum .forum-profile-card{position:relative;top:auto}
-#forum .forum-rooms-box{grid-column:1}
-#forum .forum-chat-card{grid-column:1;height:calc(100vh - 230px);min-height:560px!important;display:flex;flex-direction:column}
-#forum .forum-chat-head{flex:0 0 auto}
-#forum .forum-messages{flex:1 1 auto;width:100%;height:auto!important;min-height:0!important;overflow-y:auto;box-sizing:border-box}
-#forum .forum-compose{flex:0 0 auto}
-@media(max-width:760px){
-  #forum{left:auto;margin-left:0;width:100%!important;min-height:100svh}
-  #forum>.wrap{padding-left:7px;padding-right:7px}
-  #forum .forum-app{gap:12px}
-  #forum .forum-chat-card{height:auto;min-height:0!important}
-  #forum .forum-messages{height:68svh!important;min-height:430px!important;max-height:720px}
-}
-</style>
 <style id="unified-dots-navigation">
 /* Navegação única: no PC e no celular, uma área por vez pelo botão ⋮. */
 body.mobile-section-mode{height:100vh!important;overflow:hidden!important}
@@ -763,383 +710,79 @@ body.mobile-section-mode > section#forum.mobile-view-active{height:100vh;min-hei
 body.mobile-section-mode > footer.mobile-view-active{display:block!important;height:calc(100vh - 64px);overflow-y:auto;padding-top:64px;box-sizing:border-box}
 @media(max-width:760px){body.mobile-section-mode .mobile{padding:16px 14px}body.mobile-section-mode > section.mobile-view-active{padding-top:52px;height:100svh;min-height:100svh;max-height:100svh}body.mobile-section-mode > section#hero.mobile-view-active{height:100svh;min-height:100svh;max-height:100svh}body.mobile-section-mode > section#forum.mobile-view-active{height:100svh;min-height:100svh;max-height:100svh}}
 </style>
-<style id="forum-desktop-title-profile-tuning">
-@media(min-width:761px){
-  #forum .forum-chat-head .forum-kicker{font-size:clamp(20px,2vw,32px)!important;letter-spacing:4px!important;line-height:1.3!important}
-  #forum .forum-chat-head h3{font-size:36px!important;line-height:1.1}
-  #forum .forum-profile-card{grid-template-columns:54px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:0!important;height:auto!important;padding:8px 14px!important;border-radius:14px}
-  #forum .forum-profile-card .forum-avatar{width:46px;height:46px;font-size:15px}
-  #forum .forum-profile-card .forum-link-button{width:auto;min-height:34px;padding:7px 11px;white-space:nowrap;font-size:10px}
-  #forum .forum-profile-card:before{top:7px;right:8px;font-size:6px}
-}
-</style>
-<style id="forum-desktop-field-notes-hero">
-@media(min-width:761px){
-  #forum>.wrap{padding-left:clamp(12px,1.5vw,28px);padding-right:clamp(12px,1.5vw,28px)}
-  #forum .forum-app{width:100vw!important;max-width:none!important;margin-left:50%;transform:translateX(-50%);padding:0 clamp(12px,1.5vw,28px);box-sizing:border-box}
-  #forum .forum-chat-card{width:100%;min-height:calc(100vh - 190px)!important;border-radius:24px}
-  #forum .forum-chat-head{min-height:210px;padding:46px clamp(28px,5vw,96px) 38px!important;box-sizing:border-box;align-items:center}
-  #forum .forum-chat-title{width:100%;min-width:0;gap:24px}
-  #forum .forum-chat-title>div{flex:1;min-width:0}
-  #forum .forum-chat-logo{width:70px;height:70px;flex:none}
-  #forum .forum-chat-head .forum-kicker{display:block;font-size:clamp(28px,3.2vw,58px)!important;letter-spacing:clamp(3px,.45vw,8px)!important;line-height:1.15!important;white-space:nowrap}
-  #forum .forum-chat-head h3{font-size:clamp(36px,4.5vw,76px)!important;line-height:1.08;margin-top:16px!important}
-  #forum .forum-chat-head p{font-size:clamp(15px,1.3vw,22px);margin-top:12px}
-  #forum .forum-messages{min-height:0!important}
-}
-</style>
-<style id="forum-desktop-chat-room">
-@media(min-width:761px){
-  #forum .forum-chat-card{height:auto!important;min-height:calc(100vh - 120px)!important}
-  #forum .forum-chat-head{min-height:150px;padding:28px clamp(24px,4vw,72px) 24px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:clamp(24px,2.5vw,44px)!important}
-  #forum .forum-chat-head h3{font-size:clamp(32px,3.6vw,60px)!important;margin-top:10px!important}
-  #forum .forum-chat-head p{font-size:16px;margin-top:8px}
-  #forum .forum-messages{height:calc(100vh - 330px)!important;min-height:640px!important;max-height:none!important;padding:32px clamp(24px,5vw,90px) 44px!important;gap:20px}
-  #forum .forum-message-row{max-width:1500px!important;gap:18px}
-  #forum .forum-message-avatar{width:48px;height:48px;flex-basis:48px;font-size:14px}
-  #forum .forum-message-body{padding:18px 22px;border-radius:8px 24px 24px 24px}
-  #forum .forum-message-text{font-size:18px;line-height:1.7}
-  #forum .forum-message-meta b{font-size:15px}
-  #forum .forum-message-meta time{font-size:11px}
-  #forum .forum-compose{padding:24px clamp(24px,5vw,90px) 28px!important}
-  #forum .forum-compose textarea{min-height:110px;font-size:16px}
-}
-</style>
-<style id="forum-desktop-chat-compact">
-@media(min-width:761px){
-  #forum .forum-chat-card{width:min(100%,1180px)!important;max-width:1180px!important;min-height:0!important;height:calc(100vh - 170px)!important;margin:0 auto!important;border-radius:18px!important}
-  #forum .forum-chat-head{min-height:100px!important;padding:18px 30px 16px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:20px!important;letter-spacing:.12em!important}
-  #forum .forum-chat-head h3{font-size:34px!important;margin-top:4px!important}
-  #forum .forum-chat-head p{font-size:13px!important;margin-top:3px!important}
-  #forum .forum-messages{height:calc(100vh - 405px)!important;min-height:420px!important;padding:18px 30px 24px!important;gap:10px!important}
-  #forum .forum-message-row{gap:10px!important}
-  #forum .forum-message-avatar{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:11px!important}
-  #forum .forum-message-body{padding:10px 14px!important;border-radius:5px 16px 16px 16px!important}
-  #forum .forum-message-meta{margin-bottom:4px!important}
-  #forum .forum-message-meta b{font-size:12px!important}
-  #forum .forum-message-meta time{font-size:10px!important}
-  #forum .forum-message-text{font-size:14px!important;line-height:1.4!important}
-  #forum .forum-compose{padding:12px 30px 16px!important}
-  #forum .forum-compose textarea{min-height:56px!important;font-size:14px!important}
-}
-</style>
-<style id="forum-layout-final-fix">
-@media(min-width:761px){
-  #forum .forum-chat-card{height:calc(100vh - 170px)!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important}
-  #forum .forum-messages{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}
-  #forum .forum-compose{display:block!important;flex:0 0 auto!important;min-height:0!important;visibility:visible!important;opacity:1!important}
-  #forum .forum-attachment-tools,#forum .forum-compose-foot{display:flex!important;visibility:visible!important}
-}
-.forum-public-profile{place-items:center!important;padding:18px!important;overflow-y:auto!important}
-.forum-public-profile-card{transform:translateY(12vh)!important}
-@media(max-width:760px){
-  .forum-public-profile{padding:14px!important}
-  .forum-public-profile-card{transform:translateY(8vh)!important}
-}
-</style>
-<style id="forum-desktop-normal-width">
-@media(min-width:761px){
-  #forum .forum-chat-card{width:100%!important;max-width:1600px!important;height:calc(100vh - 170px)!important;margin:0 auto!important;border-radius:18px!important}
-  #forum .forum-chat-head{min-height:92px!important;padding:16px clamp(24px,3vw,48px) 14px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:19px!important}
-  #forum .forum-chat-head h3{font-size:31px!important;margin-top:3px!important}
-  #forum .forum-chat-head p{font-size:12px!important;margin-top:2px!important}
-  #forum .forum-messages{padding:14px clamp(22px,3vw,52px) 20px!important;gap:8px!important}
-  #forum .forum-message-row{max-width:100%!important;gap:9px!important}
-  #forum .forum-message-avatar{width:32px!important;height:32px!important;flex-basis:32px!important}
-  #forum .forum-message-body{padding:8px 13px!important}
-  #forum .forum-message-text{font-size:13px!important;line-height:1.35!important}
-  #forum .forum-message-meta{margin-bottom:3px!important}
-  #forum .forum-compose{padding:10px clamp(22px,3vw,52px) 14px!important}
-  #forum .forum-compose textarea{min-height:52px!important;font-size:14px!important}
-}
-</style>
-<style id="forum-desktop-normal-final">
-@media(min-width:761px){
-  #forum .forum-chat-card{width:100%!important;max-width:1700px!important;height:calc(100vh - 145px)!important;min-height:0!important;margin:0 auto!important;border-radius:22px!important}
-  #forum .forum-chat-head{min-height:142px!important;padding:28px clamp(30px,4vw,70px) 24px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:clamp(25px,2.7vw,46px)!important;letter-spacing:.12em!important;line-height:1.18!important}
-  #forum .forum-chat-head h3{font-size:clamp(34px,3.5vw,58px)!important;line-height:1.08!important;margin-top:8px!important}
-  #forum .forum-chat-head p{font-size:15px!important;margin-top:7px!important}
-  #forum .forum-messages{padding:24px clamp(28px,4vw,70px) 30px!important;gap:14px!important}
-  #forum .forum-message-row{gap:13px!important}
-  #forum .forum-message-avatar{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:13px!important}
-  #forum .forum-message-body{padding:12px 17px!important;border-radius:6px 19px 19px 19px!important}
-  #forum .forum-message-text{font-size:15px!important;line-height:1.5!important}
-  #forum .forum-message-meta{margin-bottom:6px!important}
-  #forum .forum-message-meta b{font-size:13px!important}
-  #forum .forum-compose{padding:16px clamp(28px,4vw,70px) 20px!important}
-  #forum .forum-compose textarea{min-height:76px!important;font-size:15px!important}
-}
-.forum-public-profile{position:fixed!important;inset:0!important;display:block!important;padding:0!important;overflow-y:auto!important}
-.forum-public-profile-card{position:absolute!important;top:58%!important;left:50%!important;transform:translate(-50%,-50%)!important;margin:0!important}
-@media(max-width:760px){
-  .forum-public-profile-card{top:56%!important}
-}
-</style>
-<style id="forum-desktop-profile-hidden-compact">
-@media(min-width:761px){
-  #forum .forum-profile-card{display:none!important}
-  #forum .forum-chat-card{width:100%!important;max-width:1200px!important;height:calc(100vh - 220px)!important;min-height:0!important;margin:0 auto!important;border-radius:18px!important}
-  #forum .forum-chat-head{min-height:104px!important;padding:18px 28px 16px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:20px!important;letter-spacing:.1em!important;line-height:1.2!important}
-  #forum .forum-chat-head h3{font-size:32px!important;margin-top:4px!important}
-  #forum .forum-chat-head p{font-size:13px!important;margin-top:3px!important}
-  #forum .forum-messages{padding:16px 28px 22px!important;gap:9px!important}
-  #forum .forum-message-row{gap:10px!important}
-  #forum .forum-message-avatar{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:11px!important}
-  #forum .forum-message-body{padding:9px 13px!important;border-radius:5px 16px 16px 16px!important}
-  #forum .forum-message-text{font-size:13px!important;line-height:1.4!important}
-  #forum .forum-message-meta{margin-bottom:3px!important}
-  #forum .forum-message-meta b{font-size:12px!important}
-  #forum .forum-compose{padding:11px 28px 15px!important}
-  #forum .forum-compose textarea{min-height:56px!important;font-size:14px!important}
-}
-.forum-public-profile{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:16px!important;overflow-y:auto!important}
-.forum-public-profile-card{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin:0!important;width:min(100%,390px)!important}
-</style>
-<style id="forum-remove-profile-orb-compact">
-/* Não mostrar o cartão/avatar do perfil próprio dentro da tela do Fórum. */
-#forum .forum-profile-card{display:none!important}
-@media(min-width:761px){
-  #forum .forum-chat-card{max-width:1040px!important;height:calc(100vh - 260px)!important;border-radius:16px!important}
-  #forum .forum-chat-head{min-height:86px!important;padding:14px 22px 12px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:18px!important;letter-spacing:.08em!important}
-  #forum .forum-chat-head h3{font-size:28px!important;margin-top:3px!important}
-  #forum .forum-chat-head p{font-size:12px!important;margin-top:2px!important}
-  #forum .forum-messages{padding:12px 22px 16px!important;gap:7px!important}
-  #forum .forum-message-row{gap:8px!important}
-  #forum .forum-message-avatar{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:10px!important}
-  #forum .forum-message-body{padding:7px 11px!important;border-radius:4px 14px 14px 14px!important}
-  #forum .forum-message-text{font-size:12px!important;line-height:1.3!important}
-  #forum .forum-message-meta{margin-bottom:2px!important}
-  #forum .forum-message-meta b{font-size:11px!important}
-  #forum .forum-compose{padding:8px 22px 11px!important}
-  #forum .forum-compose textarea{min-height:48px!important;font-size:13px!important}
-}
-</style>
-<style id="forum-remove-header-orb">
-/* A bola do cabeçalho não é o perfil público; ocultar sem remover avatares das mensagens. */
-#forum .forum-profile-card,#forum .forum-chat-logo{display:none!important}
-@media(min-width:761px){
-  #forum .forum-chat-card{max-width:900px!important;height:calc(100vh - 300px)!important}
-  #forum .forum-chat-head{min-height:72px!important;padding:10px 18px 9px!important}
-  #forum .forum-chat-title{gap:0!important}
-  #forum .forum-chat-head .forum-kicker{font-size:16px!important}
-  #forum .forum-chat-head h3{font-size:24px!important;margin-top:2px!important}
-  #forum .forum-chat-head p{font-size:11px!important;margin-top:1px!important}
-  #forum .forum-messages{padding:9px 18px 12px!important;gap:5px!important}
-  #forum .forum-message-row{gap:7px!important}
-  #forum .forum-message-avatar{width:28px!important;height:28px!important;flex-basis:28px!important}
-  #forum .forum-message-body{padding:6px 9px!important}
-  #forum .forum-message-text{font-size:11px!important;line-height:1.25!important}
-  #forum .forum-message-meta{margin-bottom:1px!important}
-  #forum .forum-message-meta b{font-size:10px!important}
-  #forum .forum-compose{padding:6px 18px 8px!important}
-  #forum .forum-compose textarea{min-height:42px!important;font-size:12px!important}
-}
-</style>
-<style id="forum-profile-modal-hidden-fix">
-/* O atributo hidden precisa vencer as regras de display do modal. */
-.forum-public-profile[hidden]{display:none!important}
-@media(min-width:761px){
-  #forum .forum-chat-card{max-width:860px!important;height:calc(100vh - 220px)!important}
-  #forum .forum-chat-head{min-height:64px!important;padding:8px 16px 7px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:15px!important}
-  #forum .forum-chat-head h3{font-size:22px!important;margin-top:1px!important}
-  #forum .forum-chat-head p{font-size:10px!important;margin-top:0!important}
-  #forum .forum-messages{padding:7px 16px 10px!important;gap:4px!important}
-  #forum .forum-message-row{gap:6px!important}
-  #forum .forum-message-avatar{width:26px!important;height:26px!important;flex-basis:26px!important}
-  #forum .forum-message-body{padding:5px 8px!important}
-  #forum .forum-message-text{font-size:11px!important;line-height:1.2!important}
-  #forum .forum-message-meta{margin-bottom:0!important}
-  #forum .forum-message-meta b{font-size:10px!important}
-  #forum .forum-compose{padding:5px 16px 7px!important}
-  #forum .forum-compose textarea{min-height:38px!important;font-size:12px!important}
-}
-</style>
-<style id="forum-public-profile-state-guard">
-#forumPublicProfile[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
-</style>
-<style id="forum-fullscreen-rebuild">
-/* Reformulação estrutural: o Fórum usa toda a área útil e só a conversa rola. */
-body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding-top:64px!important}
-#forum{height:100%!important;min-height:0!important;overflow:hidden!important}
-#forum>.wrap{height:100%!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:12px clamp(12px,2vw,28px) 18px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
-#forum .forum-heading{flex:0 0 auto!important;margin:0 0 10px!important;padding:0!important;min-height:0!important}
+<style id="forum-layout-v2">
+/* ETERNITY Forum — layout único, responsivo e com rolagem isolada. */
+#forum{width:100vw!important;max-width:none!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important}
+body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;padding-top:64px!important;overflow:hidden!important}
+#forum>.wrap{width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;margin:0!important;padding:12px 16px 16px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+#forum .forum-heading{flex:0 0 auto!important;margin:0 0 12px!important;padding:0!important;min-height:0!important}
 #forum .forum-heading .forum-lead{display:none!important}
-#forum .forum-app{display:grid!important;grid-template-columns:minmax(190px,240px) minmax(0,1fr)!important;grid-template-rows:minmax(64px,auto) minmax(0,1fr)!important;gap:12px!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;flex:1 1 auto!important;align-items:stretch!important;transform:none!important;margin:0!important;padding:0!important}
-#forum .forum-profile-card{display:grid!important;grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;padding:10px!important;overflow:hidden!important}
+#forum .forum-app{width:100%!important;max-width:none!important;height:0!important;min-height:0!important;flex:1 1 0!important;display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;grid-template-rows:76px minmax(0,1fr)!important;gap:12px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;align-items:stretch!important;transform:none!important}
+#forum .forum-profile-card{grid-column:1!important;grid-row:1!important;display:grid!important;grid-template-columns:42px minmax(0,1fr) auto auto!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;padding:8px!important;overflow:hidden!important;box-sizing:border-box!important}
 #forum .forum-profile-card:before{display:none!important}
 #forum .forum-profile-card .forum-avatar{width:38px!important;height:38px!important;box-shadow:none!important}
-#forum .forum-profile-card .forum-profile-bio,#forum .forum-profile-card .forum-profile-id{display:none!important}
-#forum .forum-profile-card .forum-link-button{min-height:30px!important;padding:6px 8px!important;font-size:9px!important}
-#forum .forum-rooms-box{grid-column:1!important;grid-row:2!important;width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;padding:12px!important}
-#forum .forum-room-list{min-height:0!important;height:calc(100% - 58px)!important;overflow-y:auto!important;padding-right:4px!important}
-#forum .forum-chat-card{grid-column:2!important;grid-row:1 / span 2!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;border-radius:16px!important}
-#forum .forum-chat-head{position:relative!important;top:auto!important;z-index:1!important;flex:0 0 auto!important;min-height:88px!important;padding:16px 22px!important}
+#forum .forum-profile-card .forum-profile-bio{display:none!important}
+#forum .forum-profile-card .forum-link-button{min-height:28px!important;padding:5px 7px!important;font-size:9px!important;white-space:nowrap!important}
+#forum .forum-rooms-box{grid-column:1!important;grid-row:2!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;padding:12px!important;overflow:hidden!important;box-sizing:border-box!important}
+#forum .forum-rooms-heading{gap:3px!important}
+#forum .forum-rooms-heading b{font-size:14px!important}
+#forum .forum-rooms-heading small{font-size:10px!important}
+#forum .forum-room-list{height:calc(100% - 58px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:4px!important;overscroll-behavior:contain!important}
+#forum .forum-chat-card{grid-column:2!important;grid-row:1 / span 2!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-radius:18px!important;box-sizing:border-box!important}
+#forum .forum-chat-head{position:relative!important;z-index:1!important;flex:0 0 auto!important;min-height:86px!important;padding:16px 24px!important;box-sizing:border-box!important}
 #forum .forum-chat-title{min-width:0!important;gap:12px!important}
-#forum .forum-chat-logo{display:block!important;width:38px!important;height:38px!important;flex:0 0 38px!important;box-shadow:none!important}
-#forum .forum-chat-head .forum-kicker{font-size:clamp(18px,2vw,28px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#forum .forum-chat-head h3{font-size:clamp(22px,2.5vw,38px)!important;margin:3px 0 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#forum .forum-chat-head p{font-size:13px!important;margin:4px 0 0!important}
-#forum .forum-messages{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:20px clamp(16px,2.5vw,42px)!important;display:flex!important;flex-direction:column!important;gap:12px!important}
-#forum .forum-message-row{width:100%!important;max-width:none!important;flex:0 0 auto!important;align-items:flex-start!important;gap:12px!important}
+#forum .forum-chat-logo{display:block!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:8px!important;box-shadow:none!important}
+#forum .forum-chat-head .forum-kicker{font-size:clamp(19px,2.2vw,32px)!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#forum .forum-chat-head h3{font-size:clamp(24px,2.8vw,42px)!important;line-height:1.1!important;margin:4px 0 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#forum .forum-chat-head p{font-size:13px!important;margin:5px 0 0!important}
+#forum .forum-messages{width:100%!important;height:0!important;min-height:0!important;flex:1 1 0!important;display:flex!important;flex-direction:column!important;gap:12px!important;padding:20px clamp(18px,3vw,48px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;box-sizing:border-box!important}
+#forum .forum-message-row{width:100%!important;max-width:none!important;flex:0 0 auto!important;align-items:flex-start!important;gap:11px!important}
 #forum .forum-message-avatar{width:38px!important;height:38px!important;flex:0 0 38px!important}
-#forum .forum-message-body{min-width:0!important;max-width:none!important;padding:12px 16px!important;border-radius:7px 18px 18px 18px!important}
-#forum .forum-message-text{font-size:15px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+#forum .forum-message-body{width:auto!important;min-width:0!important;max-width:none!important;padding:12px 16px!important;border-radius:7px 18px 18px 18px!important}
+#forum .forum-message-text{font-size:15px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
 #forum .forum-message-gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:10px!important}
-#forum .forum-message-gallery img{width:100%!important;min-height:100px!important;max-height:180px!important;object-fit:cover!important;cursor:zoom-in!important}
-#forum .forum-message-gallery img:only-child{min-height:160px!important;max-height:360px!important}
-#forum .forum-compose{position:relative!important;bottom:auto!important;z-index:2!important;flex:0 0 auto!important;width:100%!important;min-height:0!important;padding:14px 18px 16px!important;box-sizing:border-box!important;background:#0c0a0b!important;border-top:1px solid #4d2026!important}
-#forum .forum-compose textarea{width:100%!important;min-height:64px!important;max-height:150px!important;resize:vertical!important;font-size:15px!important}
+#forum .forum-message-gallery img{width:100%!important;min-height:90px!important;max-height:190px!important;object-fit:cover!important;cursor:zoom-in!important}
+#forum .forum-message-gallery img:only-child{min-height:150px!important;max-height:380px!important}
+#forum .forum-compose{position:relative!important;z-index:2!important;flex:0 0 auto!important;width:100%!important;min-height:0!important;padding:13px 18px 15px!important;background:#0c0a0b!important;border-top:1px solid #4d2026!important;box-sizing:border-box!important}
+#forum .forum-compose textarea{width:100%!important;min-height:58px!important;max-height:140px!important;resize:vertical!important;font-size:15px!important}
 #forum .forum-attachment-tools{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
 #forum .forum-attachment-preview{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
 #forum .forum-compose-foot{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
 #forum .forum-compose-foot button{min-height:38px!important}
 #forumPublicProfile[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .forum-public-profile{position:fixed!important;inset:0!important;z-index:1000!important;display:grid!important;place-items:center!important;padding:20px!important;background:#000b!important}
-.forum-public-profile-card{position:relative!important;top:auto!important;left:auto!important;transform:none!important;margin:0!important;width:min(100%,420px)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important}
+.forum-public-profile-card{position:relative!important;top:auto!important;left:auto!important;transform:none!important;width:min(100%,420px)!important;max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;margin:0!important}
 @media(max-width:760px){
-  body.mobile-section-mode>section#forum.mobile-view-active{padding-top:52px!important}
-  #forum>.wrap{padding:8px 8px 12px!important}
+  body.mobile-section-mode>section#forum.mobile-view-active{padding-top:52px!important;overflow-y:hidden!important}
+  #forum>.wrap{padding:8px 8px 10px!important}
   #forum .forum-heading{margin-bottom:8px!important}
-  #forum .forum-heading h2{font-size:24px!important}
-  #forum .forum-app{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:8px!important;height:auto!important;min-height:0!important}
-  #forum .forum-profile-card{grid-column:1!important;grid-row:1!important;display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;height:auto!important;padding:8px!important}
-  #forum .forum-profile-card .forum-avatar{width:36px!important;height:36px!important}
-  #forum .forum-rooms-box{grid-column:1!important;grid-row:2!important;height:auto!important;max-height:104px!important;padding:8px!important}
-  #forum .forum-room-list{height:auto!important;max-height:56px!important;overflow-y:auto!important}
-  #forum .forum-chat-card{grid-column:1!important;grid-row:3!important;height:100%!important;min-height:0!important;border-radius:14px!important}
-  #forum .forum-chat-head{min-height:68px!important;padding:11px 12px!important}
-  #forum .forum-chat-logo{width:30px!important;height:30px!important;flex-basis:30px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:16px!important}
-  #forum .forum-chat-head h3{font-size:20px!important}
-  #forum .forum-chat-head p{font-size:11px!important}
-  #forum .forum-messages{padding:12px 9px!important;gap:9px!important}
+  #forum .forum-heading h2{font-size:22px!important}
+  #forum .forum-app{height:0!important;min-height:0!important;flex:1 1 0!important;grid-template-columns:1fr!important;grid-template-rows:62px 66px minmax(0,1fr)!important;gap:7px!important;overflow:hidden!important}
+  #forum .forum-profile-card{grid-column:1!important;grid-row:1!important;grid-template-columns:38px minmax(0,1fr) auto auto!important;height:100%!important;padding:6px!important;gap:6px!important}
+  #forum .forum-profile-card .forum-avatar{width:32px!important;height:32px!important}
+  #forum .forum-profile-card .forum-profile-bio,#forum .forum-profile-card .forum-profile-id{display:none!important}
+  #forum .forum-profile-card .forum-link-button{min-height:26px!important;padding:4px 6px!important;font-size:8px!important}
+  #forum .forum-rooms-box{grid-column:1!important;grid-row:2!important;height:100%!important;max-height:none!important;padding:7px!important}
+  #forum .forum-rooms-heading b{font-size:12px!important}
+  #forum .forum-rooms-heading small{font-size:9px!important}
+  #forum .forum-room-list{height:30px!important;max-height:none!important;overflow-y:auto!important}
+  #forum .forum-chat-card{grid-column:1!important;grid-row:3!important;height:100%!important;border-radius:14px!important}
+  #forum .forum-chat-head{min-height:60px!important;padding:9px 11px!important}
+  #forum .forum-chat-logo{width:28px!important;height:28px!important;flex-basis:28px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:15px!important}
+  #forum .forum-chat-head h3{font-size:19px!important}
+  #forum .forum-chat-head p{font-size:10px!important;margin-top:2px!important}
+  #forum .forum-messages{padding:12px 8px!important;gap:9px!important}
   #forum .forum-message-row{gap:8px!important}
   #forum .forum-message-avatar{width:32px!important;height:32px!important;flex-basis:32px!important}
   #forum .forum-message-body{padding:9px 11px!important}
-  #forum .forum-message-text{font-size:14px!important;line-height:1.45!important}
+  #forum .forum-message-text{font-size:14px!important;line-height:1.4!important}
   #forum .forum-message-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  #forum .forum-message-gallery img{min-height:84px!important;max-height:150px!important}
-  #forum .forum-compose{padding:9px 10px 10px!important}
-  #forum .forum-compose textarea{min-height:52px!important;font-size:14px!important}
+  #forum .forum-message-gallery img{min-height:80px!important;max-height:150px!important}
+  #forum .forum-compose{padding:9px 9px 10px!important}
+  #forum .forum-compose textarea{min-height:48px!important;font-size:14px!important}
   #forum .forum-compose-foot{align-items:stretch!important;flex-direction:column!important}
   #forum .forum-compose-foot button{width:100%!important}
-}
-</style>
-<style id="forum-scroll-final-fix">
-@media(min-width:761px){
-  #forum>.wrap,#forum .forum-app,#forum .forum-chat-card{min-height:0!important}
-  #forum .forum-app{overflow:hidden!important}
-  #forum .forum-chat-card{height:100%!important;overflow:hidden!important}
-  #forum .forum-messages{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
-  #forum .forum-compose{flex:0 0 auto!important;position:relative!important}
-}
-@media(max-width:760px){
-  #forum .forum-chat-card{min-height:0!important;overflow:hidden!important}
-  #forum .forum-messages{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
-}
-</style>
-<style id="forum-mobile-scroll-fix">
-@media(max-width:760px){
-  body.mobile-section-mode>section#forum.mobile-view-active{overflow:hidden!important}
-  #forum>.wrap{height:100%!important;min-height:0!important;overflow:hidden!important}
-  #forum .forum-app{height:0!important;min-height:0!important;flex:1 1 0!important;overflow:hidden!important;grid-template-rows:auto auto minmax(0,1fr)!important}
-  #forum .forum-chat-card{height:100%!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
-  #forum .forum-chat-head{flex:0 0 auto!important}
-  #forum .forum-messages{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
-  #forum .forum-compose{flex:0 0 auto!important;position:relative!important;display:block!important;visibility:visible!important}
-}
-</style>
-<style id="forum-mobile-scroll-hardening">
-@media(max-width:760px){
-  body.mobile-section-mode>section#forum.mobile-view-active{height:100svh!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
-  #forum>.wrap{height:auto!important;min-height:calc(100svh - 52px)!important;overflow:visible!important}
-  #forum .forum-app{height:calc(100svh - 180px)!important;min-height:420px!important;flex:0 0 auto!important;overflow:visible!important}
-  #forum .forum-chat-card{height:100%!important;min-height:0!important;overflow:hidden!important}
-  #forum .forum-messages{height:auto!important;min-height:0!important;flex:1 1 0!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important}
-  #forum .forum-compose{flex:0 0 auto!important}
-}
-</style>
-<style id="forum-desktop-scroll-hardening">
-@media(min-width:761px){
-  body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
-  #forum>.wrap{height:calc(100dvh - 64px)!important;min-height:0!important;overflow:hidden!important}
-  #forum .forum-app{height:calc(100dvh - 142px)!important;min-height:420px!important;flex:0 0 auto!important;overflow:hidden!important}
-  #forum .forum-chat-card{height:100%!important;min-height:0!important;overflow:hidden!important}
-  #forum .forum-messages{height:auto!important;min-height:0!important;flex:1 1 0!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important}
-  #forum .forum-compose{flex:0 0 auto!important}
-}
-</style>
-<style id="forum-compact-all-screens">
-#forum .forum-heading{margin-bottom:6px!important}
-#forum .forum-heading h2{font-size:clamp(20px,2.2vw,30px)!important}
-#forum .forum-status{font-size:10px!important}
-@media(min-width:761px){
-  #forum>.wrap{padding:8px clamp(10px,1.5vw,20px) 10px!important}
-  #forum .forum-app{grid-template-columns:minmax(160px,200px) minmax(0,1fr)!important;grid-template-rows:minmax(52px,auto) minmax(0,1fr)!important;gap:8px!important;height:calc(100dvh - 112px)!important;min-height:360px!important}
-  #forum .forum-profile-card{padding:7px!important;grid-template-columns:34px minmax(0,1fr) auto auto!important;gap:6px!important}
-  #forum .forum-profile-card .forum-avatar{width:30px!important;height:30px!important}
-  #forum .forum-profile-card .forum-link-button{min-height:26px!important;padding:4px 6px!important;font-size:8px!important}
-  #forum .forum-rooms-box{padding:8px!important}
-  #forum .forum-rooms-heading{gap:2px!important}
-  #forum .forum-rooms-heading b{font-size:13px!important}
-  #forum .forum-rooms-heading small{font-size:9px!important}
-  #forum .forum-chat-head{min-height:70px!important;padding:11px 16px!important}
-  #forum .forum-chat-logo{width:30px!important;height:30px!important;flex-basis:30px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:16px!important}
-  #forum .forum-chat-head h3{font-size:23px!important}
-  #forum .forum-chat-head p{font-size:11px!important}
-  #forum .forum-messages{padding:12px 18px!important;gap:7px!important}
-  #forum .forum-message-avatar{width:30px!important;height:30px!important;flex-basis:30px!important}
-  #forum .forum-message-body{padding:7px 10px!important}
-  #forum .forum-message-text{font-size:12px!important;line-height:1.3!important}
-  #forum .forum-compose{padding:8px 14px 10px!important}
-  #forum .forum-compose textarea{min-height:44px!important;font-size:13px!important}
-}
-@media(max-width:760px){
-  #forum>.wrap{padding:5px 6px 8px!important}
-  #forum .forum-heading{margin-bottom:4px!important}
-  #forum .forum-heading h2{font-size:20px!important}
-  #forum .forum-app{height:calc(100svh - 118px)!important;min-height:320px!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:5px!important}
-  #forum .forum-profile-card{padding:5px!important;grid-template-columns:34px minmax(0,1fr) auto auto!important;gap:5px!important}
-  #forum .forum-profile-card .forum-avatar{width:30px!important;height:30px!important}
-  #forum .forum-profile-card .forum-profile-handle,#forum .forum-profile-card .forum-profile-id{display:none!important}
-  #forum .forum-profile-card .forum-link-button{min-height:24px!important;padding:3px 5px!important;font-size:8px!important}
-  #forum .forum-rooms-box{max-height:72px!important;padding:5px!important}
-  #forum .forum-rooms-heading b{font-size:11px!important}
-  #forum .forum-rooms-heading small{font-size:8px!important}
-  #forum .forum-room-list{max-height:34px!important}
-  #forum .forum-chat-head{min-height:54px!important;padding:8px 9px!important}
-  #forum .forum-chat-logo{width:24px!important;height:24px!important;flex-basis:24px!important}
-  #forum .forum-chat-head .forum-kicker{font-size:13px!important}
-  #forum .forum-chat-head h3{font-size:17px!important}
-  #forum .forum-chat-head p{font-size:9px!important}
-  #forum .forum-messages{padding:8px 7px!important;gap:6px!important}
-  #forum .forum-message-avatar{width:28px!important;height:28px!important;flex-basis:28px!important}
-  #forum .forum-message-body{padding:7px 9px!important}
-  #forum .forum-message-text{font-size:13px!important;line-height:1.35!important}
-  #forum .forum-compose{padding:6px 7px 7px!important}
-  #forum .forum-compose textarea{min-height:42px!important;font-size:13px!important}
-}
-</style>
-<style id="forum-wider-with-desktop-scroll">
-@media(min-width:761px){
-  #forum>.wrap{padding-left:4px!important;padding-right:4px!important}
-  #forum .forum-app{width:100vw!important;max-width:none!important;margin-left:50%!important;transform:translateX(-50%)!important;padding:0 10px!important;box-sizing:border-box!important;grid-template-columns:minmax(180px,220px) minmax(0,1fr)!important}
-  #forum .forum-chat-card{width:100%!important;max-width:none!important}
-  #forum .forum-messages{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-gutter:stable!important;overscroll-behavior-y:contain!important}
-}
-@media(max-width:760px){
-  #forum>.wrap{padding-left:0!important;padding-right:0!important}
-  #forum .forum-app{width:100%!important;max-width:none!important;margin:0!important;padding:0 2px!important;box-sizing:border-box!important}
-  #forum .forum-chat-card{width:100%!important;max-width:none!important}
-  #forum .forum-messages{overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
 }
 </style>
 <!-- FORUM -->
