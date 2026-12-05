@@ -1171,12 +1171,12 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
     entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   },{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  if(window.matchMedia('(max-width: 760px)').matches){
+  if(isMobileSectionMode()){
     document.body.classList.add('mobile-section-mode');
     document.getElementById('hero')?.classList.add('mobile-view-active');
   }
   window.addEventListener('resize',()=>{
-    if(window.matchMedia('(max-width: 760px)').matches){
+    if(isMobileSectionMode()){
       document.body.classList.add('mobile-section-mode');
       if(!document.querySelector('.mobile-view-active'))document.getElementById('hero')?.classList.add('mobile-view-active');
     }else{
