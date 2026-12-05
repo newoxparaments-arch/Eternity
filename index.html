@@ -763,6 +763,16 @@ body.mobile-section-mode > section#forum.mobile-view-active{height:100vh;min-hei
 body.mobile-section-mode > footer.mobile-view-active{display:block!important;height:calc(100vh - 64px);overflow-y:auto;padding-top:64px;box-sizing:border-box}
 @media(max-width:760px){body.mobile-section-mode .mobile{padding:16px 14px}body.mobile-section-mode > section.mobile-view-active{padding-top:52px;height:100svh;min-height:100svh;max-height:100svh}body.mobile-section-mode > section#hero.mobile-view-active{height:100svh;min-height:100svh;max-height:100svh}body.mobile-section-mode > section#forum.mobile-view-active{height:100svh;min-height:100svh;max-height:100svh}}
 </style>
+<style id="forum-desktop-title-profile-tuning">
+@media(min-width:761px){
+  #forum .forum-chat-head .forum-kicker{font-size:15px;letter-spacing:3px;line-height:1.35}
+  #forum .forum-chat-head h3{font-size:28px}
+  #forum .forum-profile-card{grid-template-columns:72px minmax(0,1fr) auto auto;align-items:center;gap:14px;min-height:0!important;padding:12px 18px!important;border-radius:16px}
+  #forum .forum-profile-card .forum-avatar{width:58px;height:58px;font-size:18px}
+  #forum .forum-profile-card .forum-link-button{width:auto;min-height:40px;padding:9px 14px;white-space:nowrap}
+  #forum .forum-profile-card:before{top:10px;right:10px;font-size:7px}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
