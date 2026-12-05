@@ -856,6 +856,29 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   #forum .forum-compose textarea{min-height:52px!important;font-size:14px!important}
 }
 </style>
+<style id="forum-desktop-normal-final">
+@media(min-width:761px){
+  #forum .forum-chat-card{width:100%!important;max-width:1700px!important;height:calc(100vh - 145px)!important;min-height:0!important;margin:0 auto!important;border-radius:22px!important}
+  #forum .forum-chat-head{min-height:142px!important;padding:28px clamp(30px,4vw,70px) 24px!important}
+  #forum .forum-chat-head .forum-kicker{font-size:clamp(25px,2.7vw,46px)!important;letter-spacing:.12em!important;line-height:1.18!important}
+  #forum .forum-chat-head h3{font-size:clamp(34px,3.5vw,58px)!important;line-height:1.08!important;margin-top:8px!important}
+  #forum .forum-chat-head p{font-size:15px!important;margin-top:7px!important}
+  #forum .forum-messages{padding:24px clamp(28px,4vw,70px) 30px!important;gap:14px!important}
+  #forum .forum-message-row{gap:13px!important}
+  #forum .forum-message-avatar{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:13px!important}
+  #forum .forum-message-body{padding:12px 17px!important;border-radius:6px 19px 19px 19px!important}
+  #forum .forum-message-text{font-size:15px!important;line-height:1.5!important}
+  #forum .forum-message-meta{margin-bottom:6px!important}
+  #forum .forum-message-meta b{font-size:13px!important}
+  #forum .forum-compose{padding:16px clamp(28px,4vw,70px) 20px!important}
+  #forum .forum-compose textarea{min-height:76px!important;font-size:15px!important}
+}
+.forum-public-profile{position:fixed!important;inset:0!important;display:block!important;padding:0!important;overflow-y:auto!important}
+.forum-public-profile-card{position:absolute!important;top:58%!important;left:50%!important;transform:translate(-50%,-50%)!important;margin:0!important}
+@media(max-width:760px){
+  .forum-public-profile-card{top:56%!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
