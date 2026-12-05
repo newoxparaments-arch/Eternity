@@ -1045,6 +1045,17 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-messages{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 }
 </style>
+<style id="forum-mobile-scroll-fix">
+@media(max-width:760px){
+  body.mobile-section-mode>section#forum.mobile-view-active{overflow:hidden!important}
+  #forum>.wrap{height:100%!important;min-height:0!important;overflow:hidden!important}
+  #forum .forum-app{height:0!important;min-height:0!important;flex:1 1 0!important;overflow:hidden!important;grid-template-rows:auto auto minmax(0,1fr)!important}
+  #forum .forum-chat-card{height:100%!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  #forum .forum-chat-head{flex:0 0 auto!important}
+  #forum .forum-messages{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
+  #forum .forum-compose{flex:0 0 auto!important;position:relative!important;display:block!important;visibility:visible!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
