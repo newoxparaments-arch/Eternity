@@ -825,11 +825,18 @@ body.mobile-section-mode > footer.mobile-view-active{display:block!important;hei
   #forum .forum-compose textarea{min-height:56px!important;font-size:14px!important}
 }
 </style>
-<style id="forum-public-profile-lower">
-.forum-public-profile{align-items:start!important;justify-items:center!important;padding:clamp(220px,30vh,360px) 18px 36px!important;overflow-y:auto!important}
-.forum-public-profile-card{transform:none!important}
+<style id="forum-layout-final-fix">
+@media(min-width:761px){
+  #forum .forum-chat-card{height:calc(100vh - 170px)!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important}
+  #forum .forum-messages{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}
+  #forum .forum-compose{display:block!important;flex:0 0 auto!important;min-height:0!important;visibility:visible!important;opacity:1!important}
+  #forum .forum-attachment-tools,#forum .forum-compose-foot{display:flex!important;visibility:visible!important}
+}
+.forum-public-profile{place-items:center!important;padding:18px!important;overflow-y:auto!important}
+.forum-public-profile-card{transform:translateY(12vh)!important}
 @media(max-width:760px){
-  .forum-public-profile{padding:clamp(170px,24vh,260px) 14px 28px!important}
+  .forum-public-profile{padding:14px!important}
+  .forum-public-profile-card{transform:translateY(8vh)!important}
 }
 </style>
 <!-- FORUM -->
