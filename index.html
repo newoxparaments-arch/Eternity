@@ -1128,6 +1128,20 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-compose textarea{min-height:42px!important;font-size:13px!important}
 }
 </style>
+<style id="forum-wider-with-desktop-scroll">
+@media(min-width:761px){
+  #forum>.wrap{padding-left:4px!important;padding-right:4px!important}
+  #forum .forum-app{width:100vw!important;max-width:none!important;margin-left:50%!important;transform:translateX(-50%)!important;padding:0 10px!important;box-sizing:border-box!important;grid-template-columns:minmax(180px,220px) minmax(0,1fr)!important}
+  #forum .forum-chat-card{width:100%!important;max-width:none!important}
+  #forum .forum-messages{height:0!important;min-height:0!important;flex:1 1 0!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-gutter:stable!important;overscroll-behavior-y:contain!important}
+}
+@media(max-width:760px){
+  #forum>.wrap{padding-left:0!important;padding-right:0!important}
+  #forum .forum-app{width:100%!important;max-width:none!important;margin:0!important;padding:0 2px!important;box-sizing:border-box!important}
+  #forum .forum-chat-card{width:100%!important;max-width:none!important}
+  #forum .forum-messages{overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+}
+</style>
 <!-- FORUM -->
 <section id="forum" class="sec forum-section">
   <div class="wrap">
