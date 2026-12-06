@@ -1577,3 +1577,15 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-compose-foot button{width:auto!important;min-height:29px!important;padding:5px 11px!important;font-size:10px!important;white-space:nowrap!important}
 }
 </style>
+<style id="forum-send-inline-final">
+/* Envio lateral e compositor mais enxuto, especialmente no celular. */
+@media(max-width:760px){
+  #forum .forum-compose{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:6px!important;row-gap:4px!important;align-items:end!important}
+  #forum .forum-compose textarea{grid-column:1!important;grid-row:1!important;width:100%!important;min-height:38px!important;max-height:50px!important;margin:0!important}
+  #forum .forum-attachment-tools{grid-column:1 / -1!important;grid-row:2!important;min-height:22px!important;margin:0!important}
+  #forum .forum-attachment-preview{grid-column:1 / -1!important;grid-row:3!important;margin:0!important}
+  #forum .forum-compose-foot{display:contents!important}
+  #forum .forum-compose-foot button{grid-column:2!important;grid-row:1!important;align-self:end!important;width:auto!important;min-width:86px!important;min-height:38px!important;height:38px!important;margin:0!important;padding:5px 9px!important;border-radius:10px!important;font-size:9px!important;line-height:1.05!important}
+  #forum .forum-compose-foot small{grid-column:1 / -1!important;grid-row:4!important;min-height:14px!important;margin:0!important;line-height:1.1!important}
+}
+</style>
