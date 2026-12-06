@@ -1589,3 +1589,23 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-compose-foot small{grid-column:1 / -1!important;grid-row:4!important;min-height:14px!important;margin:0!important;line-height:1.1!important}
 }
 </style>
+<style id="forum-hide-rooms-more-compact-final">
+/* A conversa ocupa o espaço antes reservado à aba de canais. */
+#forum .forum-rooms-box{display:none!important}
+#forum .forum-app{grid-template-rows:42px minmax(0,1fr)!important;gap:4px!important}
+#forum .forum-chat-card{grid-row:2!important}
+#forum .forum-compose{padding:4px 7px 5px!important}
+#forum .forum-compose textarea{min-height:36px!important;max-height:54px!important;padding:7px 10px!important}
+#forum .forum-attachment-tools{min-height:20px!important}
+#forum .forum-compose-foot button{min-height:30px!important;height:30px!important;padding:5px 10px!important}
+@media(max-width:760px){
+  #forum .forum-app{grid-template-rows:42px minmax(0,1fr)!important;gap:3px!important}
+  #forum .forum-chat-card{grid-row:2!important}
+  #forum .forum-compose{padding:3px 5px 4px!important;column-gap:5px!important;row-gap:2px!important}
+  #forum .forum-compose textarea{min-height:34px!important;max-height:45px!important;padding:6px 9px!important;font-size:12px!important}
+  #forum .forum-attachment-tools{min-height:18px!important;font-size:7px!important;gap:4px!important}
+  #forum .forum-photo-button{padding:3px 8px!important;font-size:8px!important}
+  #forum .forum-compose-foot button{min-width:78px!important;min-height:31px!important;height:31px!important;padding:4px 8px!important;font-size:8px!important}
+  #forum .forum-compose-foot small{font-size:7px!important;min-height:11px!important}
+}
+</style>
