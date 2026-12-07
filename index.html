@@ -631,6 +631,7 @@ img{max-width:100%;height:auto}
         <a class="link" onclick="scrollToId('sobre')">Sobre Nós</a>
         <a class="link" onclick="scrollToId('membros')">Membros</a>
         <a class="link" onclick="scrollToId('casos')">Casos</a>
+        <a class="link" onclick="scrollToId('noticias')">Notícias</a>
         <a class="link" onclick="scrollToId('denuncia')">Denúncia</a>
         <a class="link" onclick="scrollToId('forum')">Fórum</a>
         <div class="socials">
@@ -653,6 +654,7 @@ img{max-width:100%;height:auto}
     <a onclick="scrollToId('sobre')">Sobre Nós</a>
     <a onclick="scrollToId('membros')">Membros</a>
     <a onclick="scrollToId('casos')">Casos</a>
+    <a onclick="scrollToId('noticias')">Notícias</a>
     <a onclick="scrollToId('denuncia')">Denúncia</a>
     <a onclick="scrollToId('forum')">Fórum</a>
     <a href="https://discord.gg/t9vTGxDaK" target="_blank" rel="noopener">Discord</a>
@@ -1036,6 +1038,37 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   </div>
 </section>
 
+
+<!-- NOTÍCIAS -->
+<section id="noticias" class="sec surface eternity-news-section">
+  <div class="wrap">
+    <div class="news-heading">
+      <div><p class="tag mono">// Atualizações da comunidade</p><h2 class="h2 display">Notícias</h2><p class="news-lead">Informação organizada, contexto e responsabilidade. Não publicamos dados pessoais nem acusações sem fonte verificável.</p></div>
+      <span class="news-status mono">ATUALIZADO</span>
+    </div>
+    <div class="news-grid">
+      <article class="news-card news-card-featured">
+        <div class="news-card-top"><span class="news-label mono">COMUNIDADE</span><time datetime="2026-12-07">07 DEZ 2026</time></div>
+        <h3>Relatos de exposição indevida envolvendo o perfil “Dark Russo”</h3>
+        <p>Foram compartilhados relatos de que um integrante da comunidade teria sido alvo de doxxing. A ETERNITY não reproduz nome civil, endereço, imagens privadas ou qualquer outro dado que possa identificar ou colocar alguém em risco.</p>
+        <p class="news-note"><strong>Importante:</strong> alegações sobre autoria e participação de terceiros não estão verificadas. Não compartilhe, não amplifique e encaminhe evidências somente pelos canais responsáveis.</p>
+        <div class="news-card-footer"><span>Segurança digital</span><span>•</span><span>Em apuração</span></div>
+      </article>
+      <article class="news-card">
+        <div class="news-card-top"><span class="news-label mono">ORIENTAÇÃO</span><time datetime="2026-12-07">07 DEZ 2026</time></div>
+        <h3>O que fazer diante de doxxing</h3>
+        <p>Salve links e horários sem republicar os dados, denuncie o conteúdo na plataforma, reforce a privacidade das contas e procure as autoridades locais em caso de ameaça.</p>
+        <div class="news-card-footer"><span>Guia da comunidade</span><span>•</span><span>Leitura rápida</span></div>
+      </article>
+      <article class="news-card">
+        <div class="news-card-top"><span class="news-label mono">POLÍTICA</span><time datetime="2026-12-07">07 DEZ 2026</time></div>
+        <h3>Notícias responsáveis na ETERNITY</h3>
+        <p>Publicações devem separar fato, relato e opinião, indicar fontes públicas quando existirem e evitar exposição de pessoas. Correções serão registradas quando novas informações verificáveis surgirem.</p>
+        <div class="news-card-footer"><span>Transparência</span><span>•</span><span>Diretrizes editoriais</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- CASES -->
 <section id="casos" class="sec">
@@ -1670,4 +1703,26 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
 .forum-message-actions button{border:0;background:transparent;color:#cdaeb2;font:inherit;font-size:9px;cursor:pointer;padding:2px 0;text-transform:uppercase;letter-spacing:.04em}
 .forum-message-actions button:hover{color:#ff6872;text-decoration:underline}
 @media(max-width:760px){.forum-reply-context{min-height:20px;padding:3px 7px;font-size:9px}.forum-message-actions{gap:5px}.forum-message-actions button{font-size:8px}}
+</style>
+
+<style id="eternity-news-tab-final">
+#noticias{background:linear-gradient(180deg,#070707,#11090b)!important;color:#f7eeee!important}
+#noticias .wrap{max-width:1180px!important}
+.news-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.news-lead{max-width:680px;color:#a9969a;font-size:14px;line-height:1.6}
+.news-status{padding:8px 11px;border:1px solid #70252e;border-radius:999px;color:#ff6973;font-size:10px;white-space:nowrap}
+.news-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;align-items:stretch}
+.news-card{display:flex;flex-direction:column;min-height:275px;padding:22px;border:1px solid #3f252a;border-radius:16px;background:linear-gradient(145deg,#1a0c0f,#0a090a 72%);box-shadow:0 18px 42px #000b,inset 0 1px #ffffff0d}
+.news-card-featured{border-color:#8e2935;box-shadow:0 20px 48px #000c,0 0 26px #e5091415,inset 0 1px #ffffff12}
+.news-card-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;color:#8e7b80;font-size:10px}
+.news-label{color:#f04b57;letter-spacing:.12em}
+.news-card h3{margin:0 0 13px;color:#fff;font-size:clamp(18px,2vw,25px);line-height:1.2}
+.news-card p{margin:0 0 13px;color:#d2c4c7;font-size:14px;line-height:1.65}
+.news-note{padding:11px 12px;border-left:2px solid #c72d39;background:#260e13;color:#e9c8cc!important;font-size:13px!important}
+.news-card-footer{display:flex;gap:8px;margin-top:auto;padding-top:17px;color:#a88d92;font:10px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:900px){.news-grid{grid-template-columns:1fr 1fr}.news-card-featured{grid-column:1 / -1}}
+@media(max-width:760px){
+ body.mobile-section-mode>section#noticias.mobile-view-active{display:block!important;height:100svh!important;min-height:100svh!important;max-height:100svh!important;padding-top:52px!important;overflow-y:auto!important}
+ .news-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}.news-lead{font-size:12px}.news-grid{grid-template-columns:1fr;gap:12px}.news-card-featured{grid-column:auto}.news-card{min-height:0;padding:17px;border-radius:13px}.news-card h3{font-size:20px}.news-card p{font-size:13px}.news-status{font-size:8px}
+}
 </style>
