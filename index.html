@@ -1726,3 +1726,16 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
  .news-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}.news-lead{font-size:12px}.news-grid{grid-template-columns:1fr;gap:12px}.news-card-featured{grid-column:auto}.news-card{min-height:0;padding:17px;border-radius:13px}.news-card h3{font-size:20px}.news-card p{font-size:13px}.news-status{font-size:8px}
 }
 </style>
+<script id="public-news-loader">
+(function(){
+  const grid=document.querySelector('#noticias .news-grid');
+  if(!grid||!window.supabase||typeof SUPABASE_URL==='undefined'||typeof SUPABASE_PUBLIC_KEY==='undefined')return;
+  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+  const safeUrl=value=>{try{const u=new URL(String(value||''),location.href);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+  const text=(tag,value,className)=>{const el=document.createElement(tag);if(className)el.className=className;el.textContent=String(value||'');return el};
+  function card(row,index){const article=document.createElement('article');article.className='news-card'+(index===0?' news-card-featured':'');const top=document.createElement('div');top.className='news-card-top';top.append(text('span',row.category||'COMUNIDADE','news-label mono'),text('time',row.published_at?new Date(row.published_at).toLocaleDateString('pt-BR'):'ATUALIZADO'));article.append(top);const image=safeUrl(row.cover_url);if(image){const img=document.createElement('img');img.className='news-card-image';img.src=image;img.alt='Imagem da notícia';img.loading='lazy';article.append(img)}article.append(text('h3',row.title));if(row.summary)article.append(text('p',row.summary));article.append(text('p',row.body,'news-body-copy'));const footer=document.createElement('div');footer.className='news-card-footer';footer.append(text('span','ETERNITY'),text('span','•'),text('span','Publicada'));article.append(footer);return article}
+  async function loadPublishedNews(){const q=await client.from('news_articles').select('id,title,summary,body,category,cover_url,published_at,display_order').eq('published',true).order('display_order',{ascending:true}).order('published_at',{ascending:false}).limit(24);if(q.error||!q.data?.length)return;grid.replaceChildren(...q.data.map(card));}
+  loadPublishedNews();
+})();
+</script>
+<style id="public-news-image-style">#noticias .news-card-image{width:100%;height:150px;object-fit:cover;border-radius:10px;margin:-2px 0 15px;border:1px solid #65232c;filter:saturate(.8) contrast(1.05)}#noticias .news-body-copy{white-space:pre-line}</style>
