@@ -1538,12 +1538,12 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
       let avatar_url=null;
       setMessage('forumAuthMessage','Salvando perfil…');
       if(avatarFile){try{const avatarBlob=await prepareAvatar(avatarFile),path=session.user.id+'/'+crypto.randomUUID()+'.jpg',upload=await api.storage.from('forum-avatars').upload(path,avatarBlob,{contentType:'image/jpeg',cacheControl:'3600',upsert:false});if(upload.error)throw upload.error;avatar_url=api.storage.from('forum-avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now()}catch(_){setMessage('forumAuthMessage','Perfil salvo; a foto será adicionada depois em Editar perfil.')}}
-      let saved=await api.from('forum_profiles').upsert({user_id:session.user.id,display_name,username,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('user_id,public_id,display_name,username,bio,avatar_url').single();
+      let saved=await api.from('forum_profiles').upsert({user_id:session.user.id,display_name:displayName,username,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('user_id,public_id,display_name,username,bio,avatar_url').single();
       let generatedUsername='';
       if(saved.error&&/forum_profiles_username_key|duplicate key.*username|unique/i.test(saved.error.message||'')){
         const suffix=Math.floor(1000+Math.random()*9000),base=username.slice(0,19).replace(/_+$/,'');
         generatedUsername=(base||'usuario')+'_'+suffix;
-        saved=await api.from('forum_profiles').upsert({user_id:session.user.id,display_name,username:generatedUsername,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('user_id,public_id,display_name,username,bio,avatar_url').single();
+        saved=await api.from('forum_profiles').upsert({user_id:session.user.id,display_name:displayName,username:generatedUsername,bio,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('user_id,public_id,display_name,username,bio,avatar_url').single();
       }
       if(saved.error)throw Error('Não foi possível salvar o perfil. Tente novamente.');
       profile=saved.data;showApp();renderProfile();setMessage('forumAuthMessage',generatedUsername?'O nick escolhido já existia. Seu perfil entrou como @'+generatedUsername+'.':'');
