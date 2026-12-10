@@ -1729,6 +1729,17 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   #forum .forum-compose-foot small{font-size:6px!important;min-height:8px!important}
 }
 </style>
+<style id="forum-desktop-header-raised">
+/* Desktop: elevar o cabeçalho da sala e devolver espaço para as conversas. */
+@media(min-width:761px){
+  #forum>.wrap{padding-top:4px!important}
+  #forum .forum-app{grid-template-rows:34px minmax(0,1fr)!important;gap:2px!important}
+  #forum .forum-profile-card{padding:3px 8px!important}
+  #forum .forum-chat-head{min-height:42px!important;height:42px!important;padding:3px 10px!important}
+  #forum .forum-chat-head h3{font-size:14px!important;margin:0!important;line-height:1.05!important}
+  #forum .forum-messages{padding-top:3px!important}
+}
+</style>
 <style id="forum-replies-mentions-final">
 .forum-reply-context{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;padding:4px 9px;background:#2a1015;border:1px solid #76232e;border-radius:8px;color:#f4bdc2;font-size:11px}
 .forum-reply-context[hidden]{display:none!important}
