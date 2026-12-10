@@ -1732,10 +1732,15 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
 <style id="forum-desktop-header-raised">
 /* Desktop: elevar o cabeçalho da sala e devolver espaço para as conversas. */
 @media(min-width:761px){
-  #forum>.wrap{padding-top:4px!important}
-  #forum .forum-app{grid-template-rows:34px minmax(0,1fr)!important;gap:2px!important}
-  #forum .forum-profile-card{padding:3px 8px!important}
-  #forum .forum-chat-head{min-height:42px!important;height:42px!important;padding:3px 10px!important}
+  #forum>.wrap{padding-top:0!important}
+  #forum .forum-app{grid-template-rows:24px minmax(0,1fr)!important;gap:1px!important}
+  #forum .forum-profile-card{padding:1px 6px!important;border-radius:6px!important}
+  #forum .forum-profile-card .forum-avatar{width:20px!important;height:20px!important}
+  #forum .forum-profile-card b{font-size:10px!important}
+  #forum .forum-profile-card small{font-size:7px!important}
+  #forum .forum-profile-card .forum-link-button{min-height:19px!important;padding:2px 6px!important;font-size:7px!important}
+  #forum .forum-chat-head{min-height:36px!important;height:36px!important;padding:2px 8px!important}
+  #forum .forum-chat-logo{width:20px!important;height:20px!important;flex-basis:20px!important}
   #forum .forum-chat-head h3{font-size:14px!important;margin:0!important;line-height:1.05!important}
   #forum .forum-messages{padding-top:3px!important}
 }
