@@ -1520,7 +1520,12 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   async function openForum(){closePublicProfile();if(!session){showAuth();return}showApp();await loadProfile();if(await loadRooms()){if(!poll)poll=setInterval(loadMessages,20000)}}
   async function signup(){
     if(profileCreationInProgress)return;
-    const username=$('forumUsername').value.trim().replace(/^@/,''),displayName=$('forumDisplayName').value.trim(),bio=$('forumSignupBio').value.trim(),avatarFile=$('forumSignupAvatar').files?.[0],button=$('forumSignup');
+    let username=$('forumUsername').value.trim().replace(/^@/,''),displayName=$('forumDisplayName').value.trim();
+    const bio=$('forumSignupBio').value.trim(),avatarFile=$('forumSignupAvatar').files?.[0],button=$('forumSignup');
+    const makeUsername=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'').slice(0,24);
+    if(!displayName&&username)displayName=username;
+    if(!username&&displayName){username=makeUsername(displayName);$('forumUsername').value=username}
+    if(!displayName&&username) $('forumDisplayName').value=displayName;
     if(displayName.length<2||displayName.length>40){setMessage('forumAuthMessage','Informe um nome público entre 2 e 40 caracteres.');$('forumDisplayName').focus();return}
     if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){setMessage('forumAuthMessage','Use um @username com 3–24 letras, números ou _.');$('forumUsername').focus();return}
     if(bio.length>280){setMessage('forumAuthMessage','A bio pode ter no máximo 280 caracteres.');return}
