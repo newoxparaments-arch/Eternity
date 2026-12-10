@@ -615,6 +615,15 @@ img{max-width:100%;height:auto}
   .forum-avatar-preview img{width:76px;height:76px;object-fit:cover;border-radius:16px;border:1px solid #8f303b;box-shadow:0 0 0 4px #210d11}
   @media(max-width:760px){.forum-profile-bio{max-width:calc(100vw - 110px)}.forum-avatar-preview img{width:68px;height:68px}}
 </style>
+<style id="forum-profile-signup-button-final">
+  #forum #forumAuth{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:4!important;width:100%!important}
+  #forum #forumAuth .forum-auth-card{display:block!important;visibility:visible!important;opacity:1!important}
+  #forum #forumSignup{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:190px!important;min-height:46px!important;margin:0!important;padding:12px 20px!important;border:1px solid #ff4b58!important;border-radius:10px!important;background:linear-gradient(135deg,#e50914,#8f1019)!important;color:#fff!important;font:700 12px/1 "JetBrains Mono",monospace!important;letter-spacing:.06em!important;text-transform:uppercase!important;text-shadow:0 1px 2px #0008!important;box-shadow:0 8px 22px #e5091438,inset 0 1px #ffffff35!important;cursor:pointer!important;visibility:visible!important;opacity:1!important}
+  #forum #forumSignup:hover{background:linear-gradient(135deg,#ff1d2a,#b51420)!important;border-color:#ff8790!important;transform:translateY(-1px)!important}
+  #forum #forumSignup:focus-visible{outline:3px solid #ff9da4!important;outline-offset:3px!important}
+  #forum #forumSignup:disabled{cursor:wait!important;opacity:.7!important;transform:none!important}
+  @media(max-width:760px){#forum #forumSignup{width:100%!important;min-width:0!important}}
+</style>
 
 </head>
 <body>
@@ -1008,7 +1017,7 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
           <label class="forum-wide">Bio inicial<textarea id="forumSignupBio" maxlength="280" rows="3" placeholder="Conte um pouco sobre você (opcional)"></textarea></label>
           <label class="forum-wide">Foto de perfil<input id="forumSignupAvatar" type="file" accept="image/jpeg,image/png,image/webp"><small class="forum-avatar-help">Opcional · JPG, PNG ou WEBP · até 2 MB</small></label>
         </div>
-        <div class="forum-auth-actions"><button type="button" id="forumSignup">Entrar no fórum</button></div>
+        <div class="forum-auth-actions"><button type="button" id="forumSignup">Criar perfil e entrar</button></div>
         <p class="forum-message" id="forumAuthMessage" role="status"></p>
       </div>
     </div>
