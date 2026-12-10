@@ -624,14 +624,13 @@ img{max-width:100%;height:auto}
   #forum #forumSignup:focus-visible{outline:3px solid #ff9da4!important;outline-offset:3px!important}
   #forum #forumSignup:disabled{cursor:wait!important;opacity:.7!important;transform:none!important}
   @media(min-width:761px){
-    #forum #forumAuth .forum-auth-card{display:grid!important;grid-template-columns:minmax(0,1fr) 220px!important;column-gap:22px!important;align-items:center!important}
+    #forum #forumAuth .forum-auth-card{display:block!important;position:relative!important;min-height:430px!important;padding-right:270px!important}
     #forum #forumAuth .forum-auth-card>.forum-brand-row,#forum #forumAuth .forum-auth-card>.forum-muted{grid-column:1 / -1!important}
-    #forum #forumAuth .forum-auth-grid{grid-column:1!important;grid-row:4 / span 2!important}
-    #forum #forumAuth .forum-auth-actions{grid-column:2!important;grid-row:4!important;align-self:center!important;justify-content:stretch!important}
+    #forum #forumAuth .forum-auth-actions{position:absolute!important;top:50%!important;right:28px!important;width:220px!important;display:block!important;transform:translateY(-50%)!important;justify-content:stretch!important}
     #forum #forumAuth .forum-auth-actions #forumSignup{width:100%!important;min-width:0!important}
-    #forum #forumAuth #forumAuthMessage{grid-column:2!important;grid-row:5!important}
+    #forum #forumAuth #forumAuthMessage{position:absolute!important;right:28px!important;top:calc(50% + 38px)!important;width:220px!important;text-align:center!important}
   }
-  @media(max-width:760px){#forum #forumAuth .forum-auth-card{display:block!important}#forum #forumAuth .forum-auth-actions{justify-content:stretch!important}#forum #forumSignup{width:100%!important;min-width:0!important}}
+  @media(max-width:760px){#forum #forumAuth .forum-auth-card{display:block!important;min-height:0!important;padding-right:17px!important}#forum #forumAuth .forum-auth-actions{position:static!important;width:auto!important;transform:none!important;justify-content:stretch!important}#forum #forumAuth #forumAuthMessage{position:static!important;width:auto!important;text-align:left!important}#forum #forumSignup{width:100%!important;min-width:0!important}}
 </style>
 
 </head>
