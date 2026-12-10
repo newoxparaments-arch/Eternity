@@ -623,7 +623,15 @@ img{max-width:100%;height:auto}
   #forum #forumSignup:hover{background:linear-gradient(135deg,#ff1d2a,#b51420)!important;border-color:#ff8790!important;transform:translateY(-1px)!important}
   #forum #forumSignup:focus-visible{outline:3px solid #ff9da4!important;outline-offset:3px!important}
   #forum #forumSignup:disabled{cursor:wait!important;opacity:.7!important;transform:none!important}
-  @media(max-width:760px){#forum #forumAuth .forum-auth-actions{justify-content:stretch!important}#forum #forumSignup{width:100%!important;min-width:0!important}}
+  @media(min-width:761px){
+    #forum #forumAuth .forum-auth-card{display:grid!important;grid-template-columns:minmax(0,1fr) 220px!important;column-gap:22px!important;align-items:center!important}
+    #forum #forumAuth .forum-auth-card>.forum-brand-row,#forum #forumAuth .forum-auth-card>.forum-muted{grid-column:1 / -1!important}
+    #forum #forumAuth .forum-auth-grid{grid-column:1!important;grid-row:4 / span 2!important}
+    #forum #forumAuth .forum-auth-actions{grid-column:2!important;grid-row:4!important;align-self:center!important;justify-content:stretch!important}
+    #forum #forumAuth .forum-auth-actions #forumSignup{width:100%!important;min-width:0!important}
+    #forum #forumAuth #forumAuthMessage{grid-column:2!important;grid-row:5!important}
+  }
+  @media(max-width:760px){#forum #forumAuth .forum-auth-card{display:block!important}#forum #forumAuth .forum-auth-actions{justify-content:stretch!important}#forum #forumSignup{width:100%!important;min-width:0!important}}
 </style>
 
 </head>
