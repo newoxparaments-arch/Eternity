@@ -1768,6 +1768,24 @@ body.mobile-section-mode>section#forum.mobile-view-active{height:100dvh!importan
   }
 }
 </style>
+<style id="forum-composer-bottom-final">
+/* PC e celular: o compositor termina no limite inferior do módulo, sem faixa vazia. */
+#forum .forum-chat-card{margin-bottom:0!important}
+#forum .forum-compose{
+  position:sticky!important;
+  bottom:0!important;
+  margin-bottom:0!important;
+  padding-bottom:2px!important;
+  z-index:5!important;
+}
+#forum .forum-messages{padding-bottom:4px!important}
+body.mobile-section-mode>section#forum.mobile-view-active{padding-bottom:0!important}
+#forum>.wrap{padding-bottom:0!important}
+@media(max-width:760px){
+  #forum .forum-compose{padding-bottom:1px!important}
+  #forum .forum-messages{padding-bottom:3px!important}
+}
+</style>
 <style id="forum-replies-mentions-final">
 .forum-reply-context{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;padding:4px 9px;background:#2a1015;border:1px solid #76232e;border-radius:8px;color:#f4bdc2;font-size:11px}
 .forum-reply-context[hidden]{display:none!important}
